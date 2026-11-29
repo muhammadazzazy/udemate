@@ -1,13 +1,13 @@
 """Convert Deelcart (formely Freewebcart) links to Udemy links."""
 from logging import Logger
+from urllib.parse import urljoin
+from urllib3.exceptions import ProtocolError, ReadTimeoutError
 
 import undetected_chromedriver as uc
 from selenium.common.exceptions import TimeoutException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from urllib.parse import urljoin
-from urllib3.exceptions import ProtocolError, ReadTimeoutError
 
 from bot.spider import Spider
 from config.bot import SpiderConfig

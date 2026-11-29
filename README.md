@@ -8,7 +8,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/muhammadazzazy/udemate">
-    <img src="./assets/images/udemate-logo.png" alt="Udemate Logo" width="250" height="250" >
+    <img src="./assets/images/udemate.png" alt="Udemate Logo" width="250" height="250" >
   </a>
 </div>
 
@@ -162,9 +162,9 @@ Create a Reddit bot and get environment variables
    DEELCART_TIMEOUT=30
 
    # Easy Learning config
-   EASYLEARN_RETRIES=3
-   EASYLEARN_THREADS=10
-   EASYLEARN_TIMEOUT=30
+   EASY_LEARNING_RETRIES=3
+   EASY_LEARNING_THREADS=10
+   EASY_LEARNING_TIMEOUT=30
 
    # IDownloadCoupon config
    IDOWNLOADCOUPON_RETRIES=3

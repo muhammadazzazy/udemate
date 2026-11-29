@@ -13,7 +13,7 @@ MIN_SUBREDDIT_LIMIT: Final[int] = 0
 MAX_SUBREDDIT_LIMIT: Final[int] = 1000
 
 BOT_DEFAULTS: Final[dict[str, dict[str, int]]] = {
-    'easylearn': {'retries': 3, 'threads': 10, 'timeout': 30},
+    'easy_learning': {'retries': 3, 'threads': 10, 'timeout': 30},
     'deelcart': {'retries': 3, 'threads': 2, 'timeout': 30},
     'idownloadcoupon': {'retries': 3, 'threads': 25, 'timeout': 30},
     'inventhigh': {'retries': 3, 'threads': 2, 'timeout': 30},
@@ -77,17 +77,17 @@ class HeadlessSettings(BaseSettings):
         description='Path to Chrome browser user data directory'
     )
 
-    easylearn_retries: int = Field(
+    easy_learning_retries: int = Field(
         description='Maximum number of retries for Easy Learning requests',
-        default=BOT_DEFAULTS['easylearn']['retries']
+        default=BOT_DEFAULTS['easy_learning']['retries']
     )
-    easylearn_threads: int = Field(
+    easy_learning_threads: int = Field(
         description='Number of threads for Easy Learning requests',
-        default=BOT_DEFAULTS['easylearn']['threads']
+        default=BOT_DEFAULTS['easy_learning']['threads']
     )
-    easylearn_timeout: int = Field(
+    easy_learning_timeout: int = Field(
         description='Timeout (in seconds) for Easy Learning requests and actions',
-        default=BOT_DEFAULTS['easylearn']['timeout']
+        default=BOT_DEFAULTS['easy_learning']['timeout']
     )
 
     deelcart_retries: int = Field(
