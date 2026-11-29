@@ -1,4 +1,4 @@
-"""Convert Invent High links to Udemy links."""
+"""Convert InventHigh links to Udemy links."""
 from logging import Logger
 
 import requests
@@ -10,7 +10,7 @@ from config.bot import SpiderConfig
 
 
 class InventHigh(Spider):
-    """Get Udemy links with coupons from Invent High."""
+    """Get Udemy links with coupons from InventHigh."""
 
     def __init__(self, *, config: SpiderConfig, urls: list[str], logger: Logger) -> None:
         self.session = requests.Session()

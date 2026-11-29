@@ -1,14 +1,14 @@
 <a id="udemate"></a>
-[![BuyMeACoffee][buymeacoffee-shield]][buymeacoffee-url]
+[![Dev][dev-shield]][dev-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
-[![X][x-shield]][x-url]
 [![Peerlist][peerlist-shield]][peerlist-url]
+[![X][x-shield]][x-url]
 
 <!-- PROJECT LOGO -->
 <br />
 <div align="center">
   <a href="https://github.com/muhammadazzazy/udemate">
-    <img src="./assets/images/udemate-logo.png" alt="Udemate Logo" width="250" height="250" >
+    <img src="./assets/images/udemate.png" alt="Udemate Logo" width="250" height="250" >
   </a>
 </div>
 
@@ -66,7 +66,7 @@
 
 ## About the Project
 
-An automation tool that reads Reddit posts from various relevant subreddits ([r/udemyfreebies](https://www.reddit.com/r/udemyfreebies/), [r/udemyfreeebies](https://www.reddit.com/r/udemyfreeebies/), and [r/udemyfreecourses](https://www.reddit.com/r/udemyfreecourses/)), sifts through messages in some Telegram channels ([@udemylive](https://t.me/udemylive) and [@udemyoffer](https://t.me/udemyoffer)), extracts intermediary links from Reddit posts and Telegram messages, converts them into Udemy links with coupons, and automates the enrollment process into free Udemy courses.
+An automation tool that reads Reddit posts from various relevant subreddits ([r/udemyfreebies](https://www.reddit.com/r/udemyfreebies/), [r/udemyfreeebies](https://www.reddit.com/r/udemyfreeebies/), and [r/udemyfreecourses](https://www.reddit.com/r/udemyfreecourses/)), sifts through messages in a couple of Telegram channels ([@udemylive](https://t.me/udemylive) and [@udemyoffer](https://t.me/udemyoffer)), extracts intermediary links from Reddit posts and Telegram messages, converts them into Udemy links with coupons, and automates the enrollment process into free Udemy courses.
 
 ![Udemate Demo](./assets/images/udemate-demo.gif)
 
@@ -162,9 +162,9 @@ Create a Reddit bot and get environment variables
    DEELCART_TIMEOUT=30
 
    # Easy Learning config
-   EASYLEARN_RETRIES=3
-   EASYLEARN_THREADS=10
-   EASYLEARN_TIMEOUT=30
+   EASY_LEARNING_RETRIES=3
+   EASY_LEARNING_THREADS=10
+   EASY_LEARNING_TIMEOUT=30
 
    # IDownloadCoupon config
    IDOWNLOADCOUPON_RETRIES=3
@@ -367,14 +367,14 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 
-[buymeacoffee-shield]: https://img.shields.io/badge/Buy%20Me%20a%20Coffee-yellow?style=for-the-badge&logo=buy-me-a-coffee
-[buymeacoffee-url]: https://www.buymeacoffee.com/muhammadazzazy
+[dev-shield]: https://img.shields.io/badge/DEV-000000?style=for-the-badge&logo=linkedin&logoColor=white
+[dev-url]: https://dev.to/muhammadazzazy
 [linkedin-shield]: https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white
 [linkedin-url]: https://www.linkedin.com/in/muhammad-azzazy
-[x-shield]: https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white
-[x-url]: https://x.com/Muhamma28153589
 [peerlist-shield]: https://img.shields.io/badge/Peerlist-00AA6C?style=for-the-badge&logo=peerlist&logoColor=white
 [peerlist-url]: https://peerlist.io/muhammadazzazy
+[x-shield]: https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white
+[x-url]: https://x.com/Muhamma28153589
 [Python]: https://img.shields.io/badge/python-FFE873?style=for-the-badge&logo=python
 [Python-url]: https://python.org
 [PRAW]: https://avatars.githubusercontent.com/u/1696888?s=50&v=4

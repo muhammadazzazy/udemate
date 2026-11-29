@@ -13,7 +13,7 @@ from config.bot import SpiderConfig
 
 
 class RealDiscount(Spider):
-    """Encapsulates methods to scrape Udemy links from Real Discount."""
+    """Get Udemy links with coupons from Real Discount."""
 
     def __init__(self, config: SpiderConfig, driver: uc.Chrome, urls: list[str], logger: Logger) -> None:
         self.session = requests.Session()

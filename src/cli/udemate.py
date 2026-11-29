@@ -131,13 +131,13 @@ class Udemate:
                             timeout=self.config.deelcart_timeout
                         ), logger=self.logger
                     )
-                case 'easylearn':
+                case 'easy_learning':
                     spiders[intermediary] = EasyLearning(
                         urls=urls,
                         config=SpiderConfig(
-                            retries=self.config.easylearn_retries,
-                            threads=self.config.easylearn_threads,
-                            timeout=self.config.easylearn_timeout
+                            retries=self.config.easy_learning_retries,
+                            threads=self.config.easy_learning_threads,
+                            timeout=self.config.easy_learning_timeout
                         ), logger=self.logger
                     )
                 case 'idownloadcoupon':
