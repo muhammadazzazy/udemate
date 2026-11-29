@@ -8,7 +8,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/muhammadazzazy/udemate">
-    <img src="./assets/images/udemate.png" alt="Udemate Logo" width="250" height="250" >
+    <img src="./assets/images/udemate-logo.png" alt="Udemate Logo" width="250" height="250" >
   </a>
 </div>
 
@@ -50,7 +50,12 @@
     <li>
       <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#prerequisites">Prerequisites</a>
+        <ul>
+          <li><a href="#reddit-bot-setup">Reddit Bot Setup</a></li>
+          <li><a href="#telegram-api-setup">Telegram API Setup</a></li>
+        </ul>
+        </li>
         <li><a href="#installation">Installation</a></li>
       </ul>
     </li>
@@ -91,12 +96,12 @@ An automation tool that reads Reddit posts from various relevant subreddits ([r/
 - [Python 3.14](https://www.python.org/downloads)
 
 - A Chromium-based browser (sorted from best-supported to least):
-  - [Google Chrome](https://www.google.com/chrome/) is fully supported and recommended.
-  - [Brave Browser](https://brave.com/) works but might break with newer Brave versions.
+  - [Google Chrome](https://www.google.com/chrome/) is fully supported and recommended
+  - [Brave Browser](https://brave.com/) works but might break with newer Brave versions
 
 #### Reddit Bot Setup
 
-Create a Reddit bot and get environment variables
+Create a Reddit bot and get environment variables by following the steps shown below:
 
 1. Visit [Third-party app authorizations](https://www.reddit.com/prefs/apps/)
 2. Click on **create another app** button at the bottom
@@ -109,19 +114,20 @@ Create a Reddit bot and get environment variables
 
 #### Telegram API Setup
 
-1. Go to [mytelegram.org](https://my.telegram.org/)
-2. Log in by entering your country code and phone number associated with your Telegram account and clicking on the **Sign in** button.
-3. Enter the confirmation (login) code sent on Telegram.
-4. Click on **Development Tools**.
-5. Click on **Create application** after doing the following:
-   1. Enter `Udemate` as the **App title**.
-   2. Type in `udemate` in the **Short name** text input.
-   3. Enter `https://github.com/muhammadazzazy/udemate` as the **URL**.
-   4. Select **Bot/Server** as the platform.
-6. Copy the **App** `api_id` for future reference during [installation](#installation).
-7. Copy the **App** `api_hash` (blurred) for future reference during [installation](#installation).
+Configure the Telegram API and get environment variables by following the steps shown below:
 
-> These credentials are optional and are only required when you want to scrape links from [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net). Keep your `api_hash` private and never commit it to the repository.
+1. Go to [mytelegram.org](https://my.telegram.org/)
+2. Log in by entering your country code and phone number associated with your Telegram account and clicking on the **Sign in** button
+3. Enter the confirmation (login) code sent on Telegram
+4. Click on **Development Tools**
+5. Click on **Create application** after doing the following:
+   1. Enter `Udemate` as the **App title**
+   2. Type in `udemate` in the **Short name** text input
+   3. Enter `https://github.com/muhammadazzazy/udemate` as the **URL**.
+   4. Select **Bot/Server** as the platform
+6. Copy the **App** `api_id` and the **App** `api_hash` for future reference during [installation](#installation)
+
+> These credentials are optional and are only required when you want to scrape links from [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net). Keep your `api_hash` private and never commit it to the repository. When you first run headless mode, you will be required to enter your phone number and enter the login code in the terminal. This will generate a `udemate.session` file by default, which means that you no longer need to enter your phone number and the login code for subsequent runs. This file should be kept private and preserved between runs for a seamless experience.
 
 ### Installation
 
@@ -363,6 +369,7 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 - [Pylint (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.pylint)
 - [Pylance (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance)
 - [autopep8 (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.autopep8)
+- [Figma](https://figma.com)
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
