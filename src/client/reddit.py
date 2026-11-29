@@ -25,23 +25,27 @@ class RedditClient:
         self.config = config
         self.subreddit_configs = subreddit_configs
         self.logger = logger
+        self.reddit = self.setup_reddit_client(refresh_token=refresh_token)
+        self.submissions: list[Submission] = []
+
+    def setup_reddit_client(self, refresh_token: str | None = None) -> praw.Reddit:
+        """Configure Reddit client with PRAW."""
         if refresh_token:
-            self.refresh_token = refresh_token
-            self.reddit = praw.Reddit(
-                client_id=config.client_id,
-                client_secret=config.client_secret,
-                user_agent=config.user_agent,
+            reddit = praw.Reddit(
+                client_id=self.config.client_id,
+                client_secret=self.config.client_secret,
+                user_agent=self.config.user_agent,
                 refresh_token=refresh_token
             )
         else:
-            self.reddit = praw.Reddit(
-                client_id=config.client_id,
-                client_secret=config.client_secret,
-                password=config.password,
-                user_agent=config.user_agent,
-                username=config.username
+            reddit = praw.Reddit(
+                client_id=self.config.client_id,
+                client_secret=self.config.client_secret,
+                user_agent=self.config.user_agent,
+                username=self.config.username,
+                password=self.config.password
             )
-        self.submissions: list[Submission] = []
+        return reddit
 
     def populate_submissions(self) -> None:
         """Fill the list of Reddit posts."""

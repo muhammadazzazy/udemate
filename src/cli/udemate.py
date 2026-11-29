@@ -1,6 +1,7 @@
 """
-Parse Udemy links with coupons from cache, automate course enrollment,
-scrape intermediary links, get new Udemy links with coupons, and write them back to cache.
+Scrape intermediary links from Reddit and Telegram,
+convert intermediary links to Udemy links with coupons,
+and automate course enrollment.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from logging import Logger
@@ -20,7 +21,7 @@ from client.reddit import RedditClient
 from client.telegram import TelegramBot
 from utils.cache import Cache
 from config.bot import BotConfig, SpiderConfig
-from config.reddit import RedditConfig, SubredditConfig
+from config.reddit import RedditConfig, SubredditConfig, create_subreddit_configs
 from config.settings import Settings
 from web.brave import Brave
 from web.google_chrome import GoogleChrome
@@ -30,17 +31,28 @@ class Udemate:
     """Control the flow of Udemate."""
 
     def __init__(self, *, settings: Settings, logger: Logger) -> None:
-        if 'brave' in settings.user_data_dir.lower():
-            self.browser = Brave(
-                user_data_dir=settings.user_data_dir,
-                logger=logger)
-        elif 'chrome' in settings.user_data_dir.lower():
-            self.browser = GoogleChrome(
-                user_data_dir=settings.user_data_dir,
-                logger=logger)
         self.cache = Cache(data_dir=settings.data_dir, logger=logger)
         self.config = settings
         self.logger = logger
+        self.browser = self.select_browser()
+
+    def select_browser(self) -> Brave | GoogleChrome:
+        """Return a Google Chrome or Brave browser instance based on the user data directory."""
+        if 'brave' in self.config.user_data_dir.lower():
+            browser = Brave(
+                user_data_dir=self.config.user_data_dir,
+                logger=self.logger)
+            return browser
+        if 'chrome' in self.config.user_data_dir.lower():
+            browser = GoogleChrome(
+                user_data_dir=self.config.user_data_dir,
+                logger=self.logger
+            )
+            return browser
+        self.logger.error(
+            'Unsupported browser. Please use Brave or Google Chrome.'
+        )
+        raise SystemExit(1)
 
     def setup_reddit_client(self) -> RedditClient | None:
         """Return Reddit client associated with various subreddits."""
@@ -56,17 +68,8 @@ class Udemate:
             user_agent=self.config.reddit_user_agent,
             username=self.config.reddit_username
         )
-        subreddit_configs: list[SubredditConfig] = [
-            SubredditConfig(
-                name='udemyfreebies',
-                limit=self.config.udemy_freebies_limit),
-            SubredditConfig(
-                name='udemyfreeebies',
-                limit=self.config.udemy_freeebies_limit),
-            SubredditConfig(
-                name='udemyfreecourses',
-                limit=self.config.udemy_free_courses_limit)
-        ]
+        subreddit_configs: list[SubredditConfig] = create_subreddit_configs(
+            self.config)
         if self.config.reddit_password:
             reddit_client: RedditClient = RedditClient(
                 config=reddit_config,

@@ -51,7 +51,7 @@ class Udemy:
                 time.sleep(random.uniform(
                     self.config.timeout/2, self.config.timeout))
         self.driver.quit()
-        raise SystemError('Exiting...')
+        raise SystemExit(1)
 
     def click_login_btn(self) -> None:
         """Click on the 'Log in' button on Udemy homepage."""
@@ -176,7 +176,7 @@ class Udemy:
                 email
             )
             self.driver.quit()
-            raise SystemError('Exiting...')
+            raise SystemExit(1)
         gmail_client: GmailClient = GmailClient(
             client_secret=Path(self.config.gmail_client_secret)
         )
@@ -185,7 +185,7 @@ class Udemy:
         if not code:
             self.logger.error(
                 'Failed to retrieve verification code from email.')
-            raise SystemExit('Exiting...')
+            raise SystemExit(1)
         self.logger.info('Retrieved verification code: %s', code)
         self.enter_code(code)
         self.logger.info('Entered verification code successfully.')
@@ -196,7 +196,7 @@ class Udemy:
                 '%s has reached max session count.',
                 email
             )
-            raise SystemError('Exiting...')
+            raise SystemExit(1)
         self.logger.info('Logged into Udemy successfully.')
 
     def get_enroll_button(self, text: str) -> uc.WebElement | None:

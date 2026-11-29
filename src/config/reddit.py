@@ -1,5 +1,7 @@
-"""Configuration model for Reddit client settings."""
+"""Pydantic models for Reddit client settings."""
 from pydantic import BaseModel
+
+from config.settings import HeadlessSettings
 
 
 class RedditConfig(BaseModel):
@@ -15,3 +17,15 @@ class SubredditConfig(BaseModel):
     """Encapsulate and validate subreddit configuration attributes."""
     name: str
     limit: int
+
+
+def create_subreddit_configs(settings: HeadlessSettings) -> list[SubredditConfig]:
+    """Create a list of SubredditConfig instances based on the provided settings."""
+    return [
+        SubredditConfig(name='udemyfreebies',
+                        limit=settings.udemy_freebies_limit),
+        SubredditConfig(name='udemyfreeebies',
+                        limit=settings.udemy_freeebies_limit),
+        SubredditConfig(name='udemyfreecourses',
+                        limit=settings.udemy_free_courses_limit),
+    ]
