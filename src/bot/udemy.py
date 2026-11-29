@@ -399,12 +399,32 @@ class Udemy:
         course_slug: str = url_parts[4]
         return course_slug
 
+    def visit_course(self, udemy_url: str) -> bool:
+        """Visit Udemy course page with retries and log warnings if any."""
+        self.logger.info('Visiting %s', udemy_url)
+        for attempt in range(self.config.retries):
+            try:
+                self.driver.get(udemy_url)
+                self.logger.info('Successfully visited %s (attempt %d/%d)',
+                                 udemy_url, attempt+1, self.config.retries)
+                return True
+            except WebDriverException:
+                self.logger.warning('Warning visiting %s (attempt %d/%d)',
+                                    udemy_url,
+                                    attempt+1,
+                                    self.config.retries)
+                continue
+        return False
+
     def run(self, email: str) -> None:
         """Orchestrate automatic enrollment into Udemy courses."""
         self.login(email)
         for udemy_url in self.urls:
-            self.logger.info('Visiting %s', udemy_url)
-            self.driver.get(udemy_url)
+            if not self.visit_course(udemy_url):
+                self.logger.error(
+                    'Failed to visit %s. Skipping...', udemy_url
+                )
+                continue
             self.cache.append_jsonl(
                 filename='udemy.jsonl',
                 url=udemy_url
