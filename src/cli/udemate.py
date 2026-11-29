@@ -182,8 +182,14 @@ class Udemate:
         """Fetch list of Udemy links with coupons using intermediary spiders."""
         reddit_urls: dict[str, list[str]] = self.collect_reddit_links()
         telegram_urls: dict[str, list[str]] = self.collect_telegram_links()
+
         intermediary_urls: dict[str, list[str]] = {
-            **reddit_urls, **telegram_urls}
+            intermediary: urls.copy()
+            for intermediary, urls in reddit_urls.items()
+        }
+        for intermediary, urls in telegram_urls.items():
+            intermediary_urls.setdefault(intermediary, []).extend(urls)
+
         udemy_urls: list[str] = []
         spiders: dict[str, Any] = self.initialize_spiders(intermediary_urls)
         if len(spiders) == 0:
