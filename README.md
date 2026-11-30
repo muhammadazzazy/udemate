@@ -96,8 +96,8 @@ An automation tool that reads Reddit posts from various relevant subreddits ([r/
 - [Python 3.14](https://www.python.org/downloads)
 
 - A Chromium-based browser (sorted from best-supported to least):
-  - [Google Chrome](https://www.google.com/chrome/) is fully supported and recommended
-  - [Brave Browser](https://brave.com/) works but might break with newer Brave versions
+  - [Brave Browser](https://brave.com/) is fully supported and recommended
+  - [Google Chrome](https://www.google.com/chrome/) is fully supported
 
 #### Reddit Bot Setup
 
@@ -110,7 +110,7 @@ Create a Reddit bot and get environment variables by following the steps shown b
 5. Set **description** to an appropriate description (e.g. repo description)
 6. Set **redirect uri** to `http://localhost:8080`
 
-> Reddit no longer allows the creation of applications without submitting a ticket request. You can learn more from [this post](https://www.reddit.com/r/redditdev/s/BvANpYtdc4) on [r/redditdev](https://www.reddit.com/r/redditdev). Read more about the [Reddit Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy).
+Reddit no longer allows the creation of applications without submitting a ticket request. You can learn more from [this post](https://www.reddit.com/r/redditdev/s/BvANpYtdc4) on [r/redditdev](https://www.reddit.com/r/redditdev). Read more about the [Reddit Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy).
 
 #### Telegram API Setup
 
@@ -127,7 +127,7 @@ Configure the Telegram API and get environment variables by following the steps 
    4. Select **Bot/Server** as the platform
 6. Copy the **App** `api_id` and the **App** `api_hash` for future reference during [installation](#installation)
 
-> These credentials are optional and are only required when you want to scrape links from [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net). Keep your `api_hash` private and never commit it to the repository. When you first run headless mode, you will be required to enter your phone number and enter the login code in the terminal. This will generate a `udemate.session` file by default, which means that you no longer need to enter your phone number and the login code for subsequent runs. This file should be kept private and preserved between runs for a seamless experience.
+These credentials are optional and are only required when you want to scrape links from [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net). Keep your `api_hash` private and never commit it to the repository. When you first run headless mode, you will be required to enter your phone number and enter the login code in the terminal. This will generate a `udemate.session` file by default, which means that you no longer need to enter your phone number and the login code for subsequent runs. This file should be kept private and preserved between runs for a seamless experience.
 
 ### Installation
 
@@ -159,8 +159,9 @@ Configure the Telegram API and get environment variables by following the steps 
    UDEMY_FREE_COURSES_LIMIT=500
 
    # Browser config
-   # Required if you want to enroll in courses with a user profile
-   USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\Google\\Chrome\\User Data\\Udemate"
+   # Uncomment and set your username associated with the path of the Brave or Chrome user data directory
+   # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Udemate"
+   # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\Google\\Chrome\\User Data\\Udemate"
 
    # Deelcart config
    DEELCART_RETRIES=3
@@ -317,7 +318,7 @@ Command-line arguments are optional and they override the environment variables 
 - [x] Fix `TimeoutException` when converting Deelcart links to Udemy links by selecting the `/redirect/` using the `href` attribute
 - [x] Collect [InventHigh](https://inventhigh.net) links from the Telegram channel [@udemyoffer](https://t.me/udemyoffer)
 
-> Historically, Reddit contained [Freewebcart](https://freewebcart.com) links, now branded as [Deelcart](https://deelcart.com), and [InventHigh](https://inventhigh.net) links. [Deelcart](https://deelcart.com) links are currently available through its Telegram channel [@udemylive](https://t.me/udemylive), while [InventHigh](https://inventhigh.net) links are available through its Telegram channel [@udemyoffer](https://t.me/udemyoffer). [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net) links are no longer available on Reddit. The Reddit client currently returns intermediary links from [IDownloadCoupon](https://idownloadcoupon.com) and [Real Discount](https://www.real.discount/).
+Historically, Reddit contained [Freewebcart](https://freewebcart.com) links, now branded as [Deelcart](https://deelcart.com), and [InventHigh](https://inventhigh.net) links. [Deelcart](https://deelcart.com) links are currently available through its Telegram channel [@udemylive](https://t.me/udemylive), while [InventHigh](https://inventhigh.net) links are available through its Telegram channel [@udemyoffer](https://t.me/udemyoffer). [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net) links are no longer available on Reddit. The Reddit client currently returns intermediary links from [IDownloadCoupon](https://idownloadcoupon.com) and [Real Discount](https://www.real.discount/).
 
 See the [open issues](https://github.com/muhammadazzazy/udemate/issues) for a full list of proposed features (and known issues).
 
