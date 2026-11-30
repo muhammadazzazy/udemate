@@ -324,7 +324,7 @@ class Udemy:
                 self.logger.info('Clicked radio button successfully.')
                 return
             except WebDriverException:
-                self.logger.warning('Attempt %d/%d failed.',
+                self.logger.warning('Failed to click radio button (attempt %d/%d) failed.',
                                     attempt+1,
                                     self.config.retries)
                 time.sleep(random.uniform(
@@ -341,13 +341,13 @@ class Udemy:
                 time.sleep(random.uniform(
                     self.config.timeout/2, self.config.timeout))
                 self.logger.info(
-                    'Attempt %d/%d succeeded!',
+                    'Clicked Enroll now button successfully (attempt %d/%d).',
                     attempt+1,
                     self.config.retries
                 )
                 return
             except (WebDriverException, AttributeError):
-                self.logger.warning('Attempt %d/%d failed.',
+                self.logger.warning('Failed to click Enroll now button (attempt %d/%d).',
                                     attempt+1,
                                     self.config.retries)
                 time.sleep(random.uniform(
@@ -364,12 +364,12 @@ class Udemy:
                 self.wait.until(
                     lambda driver: 'cart/success' in driver.current_url
                 )
-                self.logger.info('Attempt %d/%d succeeded!',
+                self.logger.info('Clicked final Enroll now button successfully (attempt %d/%d).',
                                  attempt+1,
                                  self.config.retries)
                 return
             except WebDriverException:
-                self.logger.warning('Attempt %d/%d failed.',
+                self.logger.warning('Failed to click final Enroll now button (attempt %d/%d).',
                                     attempt+1,
                                     self.config.retries)
                 time.sleep(random.uniform(
@@ -409,7 +409,7 @@ class Udemy:
                                  udemy_url, attempt+1, self.config.retries)
                 return True
             except WebDriverException:
-                self.logger.warning('Warning visiting %s (attempt %d/%d)',
+                self.logger.warning('Failed to visit %s (attempt %d/%d)',
                                     udemy_url,
                                     attempt+1,
                                     self.config.retries)
