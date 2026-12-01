@@ -367,9 +367,7 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 - [Figma](https://figma.com)
 - [Img Shields](https://shields.io)
 - [Python](https://www.python.org/)
-- [Pylint (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.pylint)
-- [Pylance (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance)
-- [autopep8 (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.autopep8)
+- [Ruff](https://github.com/astral-sh/ruff)
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
