@@ -52,7 +52,7 @@
       <ul>
         <li><a href="#prerequisites">Prerequisites</a>
         <ul>
-          <li><a href="#reddit-bot-setup">Reddit Bot Setup</a></li>
+          <li><a href="#reddit-client-setup">Reddit Client Setup</a></li>
           <li><a href="#telegram-api-setup">Telegram API Setup</a></li>
         </ul>
         </li>
@@ -99,9 +99,9 @@ An automation tool that reads Reddit posts from various relevant subreddits ([r/
   - [Brave Browser](https://brave.com/) is fully supported and recommended
   - [Google Chrome](https://www.google.com/chrome/) is fully supported
 
-#### Reddit Bot Setup
+#### Reddit Client Setup
 
-Create a Reddit bot and get environment variables by following the steps shown below:
+Create a Reddit client and get environment variables by following the steps shown below:
 
 1. Visit [Third-party app authorizations](https://www.reddit.com/prefs/apps/)
 2. Click on **create another app** button at the bottom
@@ -366,7 +366,6 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 - [Choose an Open Source License](https://choosealicense.com)
 - [Figma](https://figma.com)
 - [Img Shields](https://shields.io)
-- [Python](https://www.python.org/)
 - [Ruff](https://github.com/astral-sh/ruff)
 
 <!-- MARKDOWN LINKS & IMAGES -->

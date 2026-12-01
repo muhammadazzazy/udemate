@@ -1,6 +1,6 @@
 """
-Configure Reddit PRAW for r/udemyfreebies, r/udemyfreeebies, and r/udemyfreecourses subreddits,
-fetch posts on subreddit, and extract hostnames.
+Configure Reddit client for r/udemyfreebies, r/udemyfreeebies, and r/udemyfreecourses,
+fetch posts on subreddits, and extract hostnames.
 """
 
 import re

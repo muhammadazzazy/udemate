@@ -1,4 +1,4 @@
-""" "Encapsulate Gotify client setup and configuration."""
+"""Encapsulate Gotify client setup and configuration."""
 
 from logging import Logger
 
