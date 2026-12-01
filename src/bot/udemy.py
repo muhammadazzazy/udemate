@@ -1,6 +1,4 @@
 """Automatically enroll into free Udemy courses."""
-import random
-import time
 from logging import Logger
 from pathlib import Path
 
@@ -25,88 +23,82 @@ class Udemy:
         self.logger = logger
         self.config = config
         self.urls = urls
-        self.wait = WebDriverWait(self.driver, timeout=self.config.timeout)
 
-    def enter_email(self, email: str) -> None:
+    def enter_email(self, *, email: str, wait: WebDriverWait) -> bool:
         """Enter email into login form."""
         self.logger.info('Entering email...')
         for retry in range(self.config.retries):
             try:
-                container = self.wait.until(
-                    EC.element_to_be_clickable(
-                        (By.CSS_SELECTOR, ".ud-compact-form-control-container")))
+                container = wait.until(EC.element_to_be_clickable(
+                    (By.CSS_SELECTOR, ".ud-compact-form-control-container")))
                 container.click()
-                email_input = self.wait.until(
+                email_input = wait.until(
                     EC.visibility_of_element_located((By.NAME, 'email')))
                 email_input.clear()
                 email_input.send_keys(email)
                 self.logger.info('Entered email successfully.')
-                return
+                return True
             except WebDriverException:
                 self.logger.error(
                     'Error entering email (attempt %d/%d)',
                     retry+1,
                     self.config.retries
                 )
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout))
-        self.driver.quit()
-        raise SystemExit(1)
+                continue
+        return False
 
-    def click_login_btn(self) -> None:
+    def click_login_btn(self, wait: WebDriverWait) -> bool:
         """Click on the 'Log in' button on Udemy homepage."""
         self.logger.info('Clicking Log in button...')
         for retry in range(self.config.retries):
             try:
-                login_button: uc.WebElement = self.wait.until(EC.element_to_be_clickable((
+                login_button: uc.WebElement = wait.until(EC.element_to_be_clickable((
                     By.LINK_TEXT,
                     'Log in'
                 )))
                 login_button.click()
-                self.wait.until(
+                wait.until(
                     lambda driver: 'join/passwordless-auth' in driver.current_url
                 )
+                return True
             except WebDriverException:
                 self.logger.error(
                     'Error clicking login button (attempt %d/%d)',
                     retry+1,
                     self.config.retries
                 )
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout
-                ))
+                continue
+        return False
 
-    def click_purple_button(self, text: str) -> None:
+    def click_purple_button(self, *, text: str, wait: WebDriverWait) -> bool:
         """Click on the 'Continue' button after entering email."""
         for retry in range(self.config.retries):
             try:
-                continue_btn = self.wait.until(
+                continue_btn = wait.until(
                     EC.element_to_be_clickable(
                         (By.XPATH,
                          f"//button[.//span[normalize-space()='{text}']]")
                     )
                 )
                 continue_btn.click()
-                return
+                return True
             except WebDriverException:
                 self.logger.error(
                     f'Error clicking {text} button (attempt %d/%d)',
                     retry+1,
                     self.config.retries
                 )
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout
-                ))
+        return False
 
-    def enter_code(self, code: str) -> bool:
+    def enter_code(self, *, code: str, wait: WebDriverWait) -> bool:
         """Enter verification code into login form."""
         for retry in range(self.config.retries):
             try:
-                container = self.wait.until(
+                container = wait.until(
                     EC.element_to_be_clickable(
                         (By.CSS_SELECTOR, '.ud-compact-form-control-container')))
                 container.click()
-                code_input = self.wait.until(
+                code_input = wait.until(
                     EC.visibility_of_element_located((
                         By.CSS_SELECTOR,
                         'input.ud-text-input.ud-text-input-medium.ud-text-sm.ud-compact-form-control')
@@ -123,11 +115,9 @@ class Udemy:
                     retry+1,
                     self.config.retries
                 )
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout))
         return False
 
-    def has_reached_max_resend_attempts(self) -> bool:
+    def has_reached_max_resend_attempts(self, wait: WebDriverWait) -> bool:
         """Return True if email has reached maximum of resend attempts and False otherwise."""
         self.logger.info(
             'Checking if email has reached max resend attempts...'
@@ -140,13 +130,13 @@ class Udemy:
             "or contains(normalize-space(), 'Sorry, something went wrong.')]"
         )
         try:
-            self.wait.until(EC.visibility_of_element_located(
+            wait.until(EC.visibility_of_element_located(
                 (By.XPATH, message_xpath)))
             return True
         except WebDriverException:
             return False
 
-    def has_reached_max_session_count(self) -> bool:
+    def has_reached_max_session_count(self, wait: WebDriverWait) -> bool:
         """Return True if email has reached maximum session count and False otherwise."""
         self.logger.info(
             'Checking if email has reached max session count...'
@@ -156,65 +146,89 @@ class Udemy:
             "'You have reached the maximum session count for your account.')]"
         )
         try:
-            self.wait.until(EC.visibility_of_element_located(
+            wait.until(EC.visibility_of_element_located(
                 (By.XPATH, message_xpath)))
             return True
         except WebDriverException:
             return False
 
-    def login(self, email: str) -> None:
+    def login(self, *, email: str, wait: WebDriverWait) -> None:
         """Log into Udemy account."""
         self.driver.get('https://www.udemy.com/')
-        self.wait: WebDriverWait = WebDriverWait(
-            self.driver, timeout=self.config.timeout)
-        self.click_login_btn()
-        self.enter_email(email)
-        self.click_purple_button(text='Continue')
-        if self.has_reached_max_resend_attempts():
+
+        if not self.click_login_btn(wait=wait):
+            self.logger.error('Failed to click Login button.')
+            self.driver.quit()
+            raise SystemExit(1)
+
+        if not self.enter_email(email=email, wait=wait):
+            self.logger.error('Failed to enter email.')
+            self.driver.quit()
+            raise SystemExit(1)
+
+        if not self.click_purple_button(text='Continue', wait=wait):
+            self.logger.error('Failed to click Continue button.')
+            self.driver.quit()
+            raise SystemExit(1)
+
+        if self.has_reached_max_resend_attempts(wait=wait):
             self.logger.error(
                 '%s has reached max resend attempts.',
                 email
             )
             self.driver.quit()
             raise SystemExit(1)
+
         gmail_client: GmailClient = GmailClient(
             client_secret=Path(self.config.gmail_client_secret)
         )
-        time.sleep(self.config.timeout)
+
         code: str = gmail_client.get_verification_code()
         if not code:
             self.logger.error(
                 'Failed to retrieve verification code from email.')
+            self.driver.quit()
             raise SystemExit(1)
         self.logger.info('Retrieved verification code: %s', code)
-        self.enter_code(code)
+
+        if not self.enter_code(code=code, wait=wait):
+            self.logger.error('Failed to enter verification code.')
+            self.driver.quit()
+            raise SystemExit(1)
+
         self.logger.info('Entered verification code successfully.')
-        time.sleep(self.config.timeout)
-        self.click_purple_button(text='Log in')
-        if self.has_reached_max_session_count():
+
+        if not self.click_purple_button(text='Log in', wait=wait):
+            self.logger.error('Failed to click Log in button.')
+            self.driver.quit()
+            raise SystemExit(1)
+
+        if self.has_reached_max_session_count(wait=wait):
             self.logger.error(
                 '%s has reached max session count.',
                 email
             )
+            self.driver.quit()
             raise SystemExit(1)
         self.logger.info('Logged into Udemy successfully.')
 
-    def get_enroll_button(self, text: str) -> uc.WebElement | None:
+    def get_purple_button(self, text: str, wait: WebDriverWait) -> uc.WebElement | None:
         """Get the first enroll button that is clickable."""
         button_xpath: str = (
             "//button[(@data-purpose='buy-now-button' or @data-purpose='buy-this-course-button')"
             f" and (contains(., '{text}'))]"
         )
-        wait: WebDriverWait = WebDriverWait(
-            self.driver, timeout=self.config.timeout)
-        buttons: list[uc.WebElement] = wait.until(
-            lambda driver: driver.find_elements(
-                By.XPATH,
-                button_xpath
-            ))
-        button = next(
-            (b for b in buttons if b.is_displayed() and b.is_enabled()), None)
-        return button
+        try:
+            buttons: list[uc.WebElement] = wait.until(
+                lambda driver: driver.find_elements(
+                    By.XPATH,
+                    button_xpath
+                ))
+            button = next(
+                (b for b in buttons if b.is_displayed() and b.is_enabled()), None)
+            return button
+        except WebDriverException:
+            return None
 
     def get_confirm_button(self) -> uc.WebElement | None:
         """Get the second enroll button that is clickable."""
@@ -227,26 +241,7 @@ class Udemy:
         )))
         return confirm_button
 
-    def is_owned(self) -> bool:
-        """Return a flag indicating whether a course is owned."""
-        self.logger.info('Checking if course is owned...')
-        try:
-            _button: uc.WebElement | None = self.get_enroll_button(
-                text='Go to course')
-            return True
-        except WebDriverException:
-            return False
-
-    def is_paid(self) -> bool:
-        """Return a flag whether course is paid."""
-        self.logger.info('Checking if course is paid...')
-        try:
-            _button: uc.WebElement = self.get_enroll_button(text='Buy now')
-            return True
-        except WebDriverException:
-            return False
-
-    def is_unavailable(self) -> bool:
+    def is_unavailable(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether the course is not accepting enrollments."""
         self.logger.info('Checking if course is unavailable...')
         message_xpath: str = (
@@ -259,13 +254,13 @@ class Udemy:
             "]"
         )
         try:
-            self.wait.until(EC.visibility_of_element_located(
+            wait.until(EC.visibility_of_element_located(
                 (By.XPATH, message_xpath)))
             return True
         except WebDriverException:
             return False
 
-    def is_private(self) -> bool:
+    def is_private(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether the course is private."""
         self.logger.info('Checking if course is private...')
         message_xpath: str = (
@@ -273,13 +268,13 @@ class Udemy:
             "'This is a private course.')]"
         )
         try:
-            self.wait.until(EC.visibility_of_element_located(
+            wait.until(EC.visibility_of_element_located(
                 (By.XPATH, message_xpath)))
             return True
         except WebDriverException:
             return False
 
-    def is_not_found(self) -> bool:
+    def is_not_found(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether the page is not found (404)."""
         self.logger.info('Checking if page is not found (404)...')
         message_xpath: str = (
@@ -287,13 +282,13 @@ class Udemy:
             "'We can\\u2019t find the page you\\u2019re looking for')]"
         )
         try:
-            self.wait.until(EC.visibility_of_element_located(
+            wait.until(EC.visibility_of_element_located(
                 (By.XPATH, message_xpath)))
             return True
         except WebDriverException:
             return False
 
-    def is_free(self) -> bool:
+    def is_free(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether a course is free."""
         self.logger.info('Checking if course is free...')
         free_course_xpath: str = (
@@ -301,17 +296,15 @@ class Udemy:
             "'Free course')]"
         )
         try:
-            self.wait.until(EC.visibility_of_element_located(
+            wait.until(EC.visibility_of_element_located(
                 (By.XPATH, free_course_xpath)))
             return True
         except WebDriverException:
             return False
 
-    def click_radio_button(self) -> None:
-        """Click on the radio button for free course enrollment."""
-        self.logger.info('Clicking radio button for free course enrollment...')
-        wait: WebDriverWait = WebDriverWait(
-            self.driver, timeout=self.config.timeout)
+    def click_radio_button(self, wait: WebDriverWait) -> bool:
+        """Click on the radio button for course enrollment."""
+        self.logger.info('Clicking radio button for course enrollment...')
         button_xpath: str = (
             "//span[contains(text(), 'Buy individual course')]"
         )
@@ -322,82 +315,54 @@ class Udemy:
                 )
                 radio_button.click()
                 self.logger.info('Clicked radio button successfully.')
-                return
+                return True
             except WebDriverException:
                 self.logger.warning('Failed to click radio button (attempt %d/%d) failed.',
                                     attempt+1,
                                     self.config.retries)
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout))
+        return False
 
-    def click_enroll_now(self) -> None:
+    def click_enroll_now(self, wait: WebDriverWait) -> bool:
         """Scan for first 'Enroll now' button and click on it."""
         self.logger.info('Clicking first Enroll now button...')
         for attempt in range(self.config.retries):
             try:
-                enroll_button: uc.WebElement = self.get_enroll_button(
-                    text='Enroll now')
+                enroll_button: uc.WebElement = self.get_purple_button(
+                    text='Enroll now', wait=wait)
                 enroll_button.click()
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout))
                 self.logger.info(
                     'Clicked Enroll now button successfully (attempt %d/%d).',
                     attempt+1,
                     self.config.retries
                 )
-                return
+                return True
             except (WebDriverException, AttributeError):
                 self.logger.warning('Failed to click Enroll now button (attempt %d/%d).',
                                     attempt+1,
                                     self.config.retries)
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout))
                 continue
+        return False
 
-    def confirm(self) -> None:
+    def confirm(self, wait: WebDriverWait) -> bool:
         """Scan for final 'Enroll now' button and click on it."""
         self.logger.info('Clicking final Enroll now button...')
         for attempt in range(self.config.retries):
             try:
                 confirm_button: uc.WebElement = self.get_confirm_button()
                 confirm_button.click()
-                self.wait.until(
+                wait.until(
                     lambda driver: 'cart/success' in driver.current_url
                 )
                 self.logger.info('Clicked final Enroll now button successfully (attempt %d/%d).',
                                  attempt+1,
                                  self.config.retries)
-                return
+                return True
             except WebDriverException:
                 self.logger.warning('Failed to click final Enroll now button (attempt %d/%d).',
                                     attempt+1,
                                     self.config.retries)
-                time.sleep(random.uniform(
-                    self.config.timeout/2, self.config.timeout))
-
-    def enroll(self, course_name: str) -> None:
-        """Orchestrate enrollment flow for free Udemy course."""
-        self.logger.info('Enrolling into %s', course_name)
-        flag: bool = self.is_free()
-        if not flag:
-            self.click_radio_button()
-        self.click_enroll_now()
-        if flag and 'cart/subscribe' in self.driver.current_url:
-            self.logger.info('Successfully enrolled into %s.', course_name)
-            return
-        if not flag and 'payment/checkout' in self.driver.current_url:
-            self.confirm()
-            self.logger.info('Successfully enrolled into %s.', course_name)
-
-    def get_course_slug(self, udemy_url: str) -> str | None:
-        """Extract and return course slug from Udemy URL."""
-        url_parts = udemy_url.split('/')
-        if len(url_parts) <= 4:
-            self.logger.warning(
-                'Malformed Udemy URL (too few segments): %s. Skipping...', udemy_url)
-            return None
-        course_slug: str = url_parts[4]
-        return course_slug
+                continue
+        return False
 
     def visit_course(self, udemy_url: str) -> bool:
         """Visit Udemy course page with retries and log warnings if any."""
@@ -416,9 +381,45 @@ class Udemy:
                 continue
         return False
 
+    def is_paid(self) -> bool:
+        """Return the displayed price of the course, if it has one."""
+        price_elements: list[uc.WebElement] = self.driver.find_elements(
+            By.CSS_SELECTOR,
+            "[data-purpose='course-price-text']"
+        )
+        if 'Free' in price_elements[0].text.strip():
+            return False
+        return True
+
+    def enroll(self, course_name: str, wait: WebDriverWait) -> None:
+        """Enroll in a free Udemy course."""
+        self.logger.info('Enrolling into %s', course_name)
+
+        flag: bool = self.is_free(wait=wait)
+        if not flag:
+            self.click_radio_button(wait=wait)
+
+        if not self.click_enroll_now(wait=wait):
+            self.logger.warning(
+                'Failed to click first Enroll now button. Skipping...'
+            )
+            return
+        if flag and 'cart/subscribe' in self.driver.current_url:
+            self.logger.info('Successfully enrolled into %s.', course_name)
+            return
+        if not flag and 'payment/checkout' in self.driver.current_url:
+            if not self.confirm(wait=wait):
+                self.logger.warning(
+                    'Failed to click final Enroll now button. Skipping...')
+                return
+            self.logger.info('Successfully enrolled into %s.', course_name)
+
     def run(self, email: str) -> None:
-        """Orchestrate automatic enrollment into Udemy courses."""
-        self.login(email)
+        """Run the Udemy bot by logging in and enrolling in free courses."""
+        wait: WebDriverWait = WebDriverWait(
+            self.driver, timeout=self.config.timeout
+        )
+        self.login(email=email, wait=wait)
         for udemy_url in self.urls:
             if not self.visit_course(udemy_url):
                 self.logger.error(
@@ -429,25 +430,30 @@ class Udemy:
                 filename='udemy.jsonl',
                 url=udemy_url
             )
-            if self.is_not_found():
+            if self.is_not_found(wait=wait):
                 self.logger.info(
                     'Course not found (404). Skipping...'
                 )
                 continue
-            if self.is_unavailable():
+            if self.is_unavailable(wait=wait):
                 self.logger.info(
                     'Course is not accepting enrollments. Skipping...'
                 )
                 continue
-            if self.is_private():
+            if self.is_private(wait=wait):
                 self.logger.info(
                     'Course is private. Skipping...'
                 )
                 continue
+
             course_name: str = self.driver.title
-            if self.is_owned():
+
+            if self.get_purple_button(text='Go to course', wait=wait):
                 self.logger.info('%s is owned. Skipping...', course_name)
             elif self.is_paid():
-                self.logger.info('%s is paid. Skipping...', course_name)
+                self.logger.info(
+                    '%s is paid. Skipping...',
+                    course_name
+                )
             else:
-                self.enroll(course_name)
+                self.enroll(course_name, wait=wait)

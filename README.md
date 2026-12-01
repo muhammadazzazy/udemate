@@ -159,7 +159,7 @@ These credentials are optional and are only required when you want to scrape lin
    UDEMY_FREE_COURSES_LIMIT=500
 
    # Browser config
-   # Uncomment and set your username associated with the path of the Brave or Chrome user data directory
+   # Uncomment one of the following and set your username associated with the path of the Brave or Chrome user data directory
    # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Udemate"
    # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\Google\\Chrome\\User Data\\Udemate"
 
@@ -364,13 +364,12 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 ## Acknowledgments
 
 - [Choose an Open Source License](https://choosealicense.com)
-- [GitHub Emoji Cheat Sheet](https://www.webpagefx.com/tools/emoji-cheat-sheet)
+- [Figma](https://figma.com)
 - [Img Shields](https://shields.io)
 - [Python](https://www.python.org/)
 - [Pylint (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.pylint)
 - [Pylance (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-pylance)
 - [autopep8 (VS Code Extension)](https://marketplace.visualstudio.com/items?itemName=ms-python.autopep8)
-- [Figma](https://figma.com)
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
