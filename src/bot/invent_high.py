@@ -1,4 +1,5 @@
 """Convert InventHigh links to Udemy links."""
+
 from logging import Logger
 
 import requests
@@ -12,7 +13,9 @@ from config.bot import SpiderConfig
 class InventHigh(Spider):
     """Get Udemy links with coupons from InventHigh."""
 
-    def __init__(self, *, config: SpiderConfig, urls: list[str], logger: Logger) -> None:
+    def __init__(
+        self, *, config: SpiderConfig, urls: list[str], logger: Logger
+    ) -> None:
         self.session = requests.Session()
         super().__init__(config=config, urls=urls, logger=logger)
 
@@ -21,19 +24,20 @@ class InventHigh(Spider):
         for attempt in range(self.config.retries):
             try:
                 response: requests.Response = self.session.get(
-                    url, timeout=self.config.timeout)
+                    url, timeout=self.config.timeout
+                )
                 html: str = response.text
-                soup: BeautifulSoup = BeautifulSoup(html, 'html.parser')
-                button = soup.select_one('a#couponval')
-                href: str | None = button.get('href') if button else None
+                soup: BeautifulSoup = BeautifulSoup(html, "html.parser")
+                button = soup.select_one("a#couponval")
+                href: str | None = button.get("href") if button else None
                 if not href:
                     continue
                 udemy_url: str = self.clean(href)
-                self.logger.info('%s ==> %s', url, udemy_url)
+                self.logger.info("%s ==> %s", url, udemy_url)
                 return udemy_url
             except RequestException as e:
                 self.logger.error(
-                    'Attempt %d: Error fetching %s: %s', attempt+1, url, str(e)
+                    "Attempt %d: Error fetching %s: %s", attempt + 1, url, str(e)
                 )
                 continue
         return None

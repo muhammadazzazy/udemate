@@ -1,4 +1,5 @@
-""""Encapsulate Gotify client setup and configuration."""
+""" "Encapsulate Gotify client setup and configuration."""
+
 from logging import Logger
 
 from gotify import Gotify
@@ -15,23 +16,17 @@ class GotifyClient:
 
     def setup(self) -> Gotify:
         """Return Gotify client."""
-        gotify: Gotify = Gotify(
-            base_url=self.base_url,
-            app_token=self.app_token
-        )
+        gotify: Gotify = Gotify(base_url=self.base_url, app_token=self.app_token)
         return gotify
 
     def create_message(self, *, title: str, message: str) -> None:
         """Send a message using Gotify."""
         gotify: Gotify = self.setup()
         try:
-            gotify.create_message(
-                title=title,
-                message=message
-            )
+            gotify.create_message(title=title, message=message)
         except ConnectError as e:
-            self.logger.error('Failed to send Gotify message: %r', e)
+            self.logger.error("Failed to send Gotify message: %r", e)
         except ConnectTimeout as e:
-            self.logger.error('Failed to send Gotify message: %r', e)
+            self.logger.error("Failed to send Gotify message: %r", e)
         except ReadError as e:
-            self.logger.error('Failed to send Gotify message: %r', e)
+            self.logger.error("Failed to send Gotify message: %r", e)

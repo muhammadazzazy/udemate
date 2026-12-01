@@ -1,8 +1,10 @@
 #!/usr/bin/env python
 
 """Autoenroll into free Udemy courses based on links posted on various intermediary websites."""
+
 from argparse import ArgumentParser, Namespace
 from logging import Logger
+
 from pydantic_settings import BaseSettings
 
 from cli.udemate import Udemate
@@ -14,21 +16,11 @@ def parse_arguments() -> Namespace:
     """Parse command-line arguments."""
     parser: ArgumentParser = ArgumentParser()
     parser.add_argument(
-        '--mode',
-        choices=['headless', 'gui', 'hybrid'],
-        default='hybrid'
+        "--mode", choices=["headless", "gui", "hybrid"], default="hybrid"
     )
-    parser.add_argument(
-        '--user-data-dir',
-        type=str,
-        default=None
-    )
+    parser.add_argument("--user-data-dir", type=str, default=None)
 
-    parser.add_argument(
-        '--browser-major-version',
-        type=int,
-        default=None
-    )
+    parser.add_argument("--browser-major-version", type=int, default=None)
     return parser.parse_args()
 
 
@@ -48,14 +40,11 @@ def main() -> None:
         args: Namespace = parse_arguments()
         base_settings: BaseSettings = override_env_vars(args)
         logger: Logger = setup_logging(base_settings.logs_dir)
-        udemate: Udemate = Udemate(
-            settings=base_settings,
-            logger=logger
-        )
+        udemate: Udemate = Udemate(settings=base_settings, logger=logger)
         udemate.run(args.mode)
     except KeyboardInterrupt:
-        logger.info('Exiting...')
+        logger.info("Exiting...")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

@@ -1,4 +1,5 @@
 """Contains a method for determining executable path of Google Chrome based on the platform."""
+
 import platform
 import shutil
 from pathlib import Path
@@ -12,14 +13,14 @@ class GoogleChrome(Browser):
     def get_executable_path(self):
         """Return executable path of Google Chrome."""
         paths: dict[str, str] = {
-            'Windows': r'C:\Program Files\Google\Chrome\Application\chrome.exe',
-            'Linux': shutil.which('google-chrome'),
-            'Darwin': shutil.which('google-chrome')
+            "Windows": r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            "Linux": shutil.which("google-chrome"),
+            "Darwin": shutil.which("google-chrome"),
         }
         system: str = platform.system()
         chrome_path: str | None = paths.get(system)
         if chrome_path and Path(chrome_path).exists():
             return chrome_path
-        message: str = 'Google Chrome executable not found'
+        message: str = "Google Chrome executable not found"
         self.logger.error(message)
         raise FileNotFoundError(message)

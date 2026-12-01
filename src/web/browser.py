@@ -1,7 +1,8 @@
 """Manage browser used for scraping links and automating course enrollment."""
+
 import os
-import shutil
 import platform
+import shutil
 from abc import ABC, abstractmethod
 
 import undetected_chromedriver as uc
@@ -24,8 +25,7 @@ class Browser(ABC):
         """Delete user data directory to reset browser state."""
         if os.path.exists(self.user_data_dir):
             shutil.rmtree(self.user_data_dir)
-            self.logger.info('Deleted user data directory: %s',
-                             self.user_data_dir)
+            self.logger.info("Deleted user data directory: %s", self.user_data_dir)
 
     def setup(self, headless: bool) -> uc.Chrome:
         """
@@ -36,29 +36,27 @@ class Browser(ABC):
         browser_executable: str = self.get_executable_path()
 
         common_args: list[str] = [
-            '--disable-extensions',
-            '--disable-component-extensions-with-background-pages',
-            '--process-per-site',
-            '--disable-background-networking',
-            '--disable-backgrounding-occluded-windows',
-            '--aggressive-cache-discard',
-            '--disable-renderer-backgrounding',
-            '--renderer-process-limit=4',
-            '--disable-features=IsolateOrigins,site-per-process',
-            '--blink-settings=imagesEnabled=false'
+            "--disable-extensions",
+            "--disable-component-extensions-with-background-pages",
+            "--process-per-site",
+            "--disable-background-networking",
+            "--disable-backgrounding-occluded-windows",
+            "--aggressive-cache-discard",
+            "--disable-renderer-backgrounding",
+            "--renderer-process-limit=4",
+            "--disable-features=IsolateOrigins,site-per-process",
+            "--blink-settings=imagesEnabled=false",
         ]
         headless_args: list[str] = [
-            '--headless=new',
-            '--disable-gpu',
-            '--disable-software-rasterizer',
-            '--no-sandbox',
-            '--disable-dev-shm-usage',
+            "--headless=new",
+            "--disable-gpu",
+            "--disable-software-rasterizer",
+            "--no-sandbox",
+            "--disable-dev-shm-usage",
         ]
         gui_args: list[str] = []
-        if platform.system() == 'Windows':
-            gui_args = [
-                '--use-angle=d3d11'
-            ]
+        if platform.system() == "Windows":
+            gui_args = ["--use-angle=d3d11"]
         for arg in common_args + (headless_args if headless else gui_args):
             options.add_argument(arg)
         if not headless:
@@ -67,10 +65,10 @@ class Browser(ABC):
                 options=options,
                 browser_executable_path=browser_executable,
                 user_data_dir=self.user_data_dir,
-                headless=headless
+                headless=headless,
             )
         return uc.Chrome(
             options=options,
             browser_executable_path=browser_executable,
-            headless=headless
+            headless=headless,
         )
