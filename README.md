@@ -54,6 +54,7 @@
         <ul>
           <li><a href="#reddit-client-setup">Reddit Client Setup</a></li>
           <li><a href="#telegram-api-setup">Telegram API Setup</a></li>
+          <li><a href="#gmail-client-setup">Gmail Client Setup</a></li>
         </ul>
         </li>
         <li><a href="#installation">Installation</a></li>
@@ -128,6 +129,23 @@ Configure the Telegram API and get environment variables by following the steps 
 6. Copy the **App** `api_id` and the **App** `api_hash` for future reference during [installation](#installation)
 
 These credentials are optional and are only required when you want to scrape links from [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net). Keep your `api_hash` private and never commit it to the repository. When you first run headless mode, you will be required to enter your phone number and enter the login code in the terminal. This will generate a `udemate.session` file by default, which means that you no longer need to enter your phone number and the login code for subsequent runs. This file should be kept private and preserved between runs for a seamless experience.
+
+#### Gmail Client Setup
+
+The Udemy bot assumes your Udemy account is associated with a Google account.
+
+1. Go to [console.cloud.google.com](https://console.cloud.google.com)
+2. Type _APIs & Services_ in the search bar.
+3. Click on **APIs & Services**.
+4. Click on **Create credentials**.
+5. Select **OAuth client ID**.
+6. Select **Desktop App**.
+7. Set the name to `Udemate`.
+8. Click on **Create**.
+9. Download the client secret JSON file.
+10. Create a folder called `sso` in the project directory and store `client_secret*.json` inside.
+
+> It might take 5 minutes to a few hours for the configuration settings to take effect.
 
 ### Installation
 

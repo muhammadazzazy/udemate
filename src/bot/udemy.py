@@ -284,6 +284,7 @@ class Udemy:
         except WebDriverException:
             return False
 
+    # This method is made private to avoid exceeding the maximum number of methods in a class in Python, which is 20 based on Pylint.
     def _get_visible_course_price(self, driver: uc.Chrome) -> str | None:
         """Return visible course price text when it has loaded."""
         for element in driver.find_elements(

@@ -25,9 +25,9 @@ class GmailClient:
     def setup_service(self):
         """Return Gmail API service object."""
         credentials: Credentials | None = None
-        if (BASE_DIR / "sso" / "token.json").exists():
+        if (BASE_DIR / "sso" / "credentials.json").exists():
             credentials = Credentials.from_authorized_user_file(
-                BASE_DIR / "sso" / "token.json", self.scopes
+                BASE_DIR / "sso" / "credentials.json", self.scopes
             )
         if not credentials or not credentials.valid:
             if credentials and credentials.expired and credentials.refresh_token:
