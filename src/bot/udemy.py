@@ -4,7 +4,7 @@ from logging import Logger
 from pathlib import Path
 
 import undetected_chromedriver as uc
-from selenium.common.exceptions import WebDriverException
+from selenium.common.exceptions import TimeoutException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -284,12 +284,27 @@ class Udemy:
         except WebDriverException:
             return False
 
-    def is_paid(self) -> bool | None:
-        """Return True if the course is paid, False if it's free, or None if the price is not available."""
-        price_elements: list[uc.WebElement] = self.driver.find_elements(
+    def _get_visible_course_price(self, driver: uc.Chrome) -> str | None:
+        """Return visible course price text when it has loaded."""
+        for element in driver.find_elements(
             By.CSS_SELECTOR, "[data-purpose='course-price-text']"
-        )
-        return "Free" not in price_elements[0].text.strip()
+        ):
+            if element.is_displayed():
+                price: str = element.text.strip()
+                if price:
+                    return price
+        return None
+
+    def is_paid(self, wait: WebDriverWait) -> bool | None:
+        """Return the paid status, or None if the price does not load."""
+        self.logger.info("Checking if course is paid...")
+        try:
+            price: str = wait.until(self._get_visible_course_price)
+        except TimeoutException:
+            self.logger.warning("Course price did not load.")
+            return None
+
+        return "free" not in price.casefold()
 
     def click_radio_button(self, wait: WebDriverWait) -> None:
         """Click on the radio button for course enrollment."""
@@ -430,7 +445,7 @@ class Udemy:
             except WebDriverException:
                 self.logger.info("%s is not owned.", course_name)
 
-            is_paid: bool | None = self.is_paid()
+            is_paid: bool | None = self.is_paid(wait=wait)
             if is_paid:
                 self.logger.info("%s is paid. Skipping...", course_name)
             elif is_paid is False:
