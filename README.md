@@ -132,18 +132,32 @@ These credentials are optional and are only required when you want to scrape lin
 
 #### Gmail Client Setup
 
-The Udemy bot assumes your Udemy account is associated with a Google account.
+The Udemy bot assumes your Udemy account is associated with a Google account. To configure your Google Cloud project, follow the steps shown below:
 
 1. Go to [console.cloud.google.com](https://console.cloud.google.com)
-2. Type _APIs & Services_ in the search bar.
-3. Click on **APIs & Services**.
-4. Click on **Create credentials**.
-5. Select **OAuth client ID**.
-6. Select **Desktop App**.
-7. Set the name to `Udemate`.
-8. Click on **Create**.
-9. Download the client secret JSON file.
-10. Create a folder called `sso` in the project directory and store `client_secret*.json` inside.
+2. Type _Credentials_ in the search bar
+3. Click on **Credentials** from the search results
+4. Click on **Configure consent screen**
+5. Click on **Get started**
+6. Enter `Udemate` in the **App name** text field and select your email in the **User support email** dropdown
+7. Select **External** under **Audience**
+8. Enter your email address under **Contact Information**
+9. Tick the checkbox to agree to the [Google API Services: User Data Policy](https://developers.google.com/terms/api-services-user-data-policy)
+10. Click on **Create**
+
+Then, to generate the client secret JSON file required for automated login, follow the steps shown below:
+
+1. Click on **Clients** on the sidebar
+2. Select **Create client**
+3. Select **Desktop app**
+4. Set the name to `Udemate`
+5. Click on **Create**
+6. Download the client secret JSON file by clicking on **Download JSON**
+
+> Download and store the client secret JSON file securely. If it is lost, you will need to generate a replacement. Never share the client secret with 3rd party services.
+
+7. Create a folder called `sso` in the project directory and store `client_secret*.apps.googleusercontent.com.json` inside
+8. Set the value of the `GMAIL_CLIENT_SECRET` environment variable to the path of the client secret JSON file or rename the JSON file to `client_secret.json`
 
 > It might take 5 minutes to a few hours for the configuration settings to take effect.
 
