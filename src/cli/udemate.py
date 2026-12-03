@@ -193,6 +193,9 @@ class Udemate:
         for intermediary, urls in telegram_urls.items():
             intermediary_urls.setdefault(intermediary, []).extend(urls)
 
+        for intermediary, urls in intermediary_urls.items():
+            self.cache.write_json(data=urls, filename=f"{intermediary}.json")
+
         udemy_urls: list[str] = []
         spiders: dict[str, Any] = self.initialize_spiders(intermediary_urls)
         if len(spiders) == 0:
@@ -206,7 +209,7 @@ class Udemate:
             for future in as_completed(futures):
                 result: list[str] = future.result()
                 udemy_urls.extend(result)
-        udemy_urls = sorted(set(udemy_urls))
+        udemy_urls: list[str] = sorted(set(udemy_urls))
         self.logger.info("Spiders scraped a total of %d Udemy links.", len(udemy_urls))
         self.cache.write_json(data=udemy_urls, filename="udemy.json")
         return udemy_urls
