@@ -188,19 +188,28 @@ class Udemate:
         telegram_urls: dict[str, list[str]] = self.collect_telegram_links()
 
         intermediary_urls: dict[str, list[str]] = {
-            intermediary: urls.copy() for intermediary, urls in reddit_urls.items()
+            intermediary: urls.copy()
+            for intermediary, urls in reddit_urls.items()
+            if intermediary != "udemy"
         }
+
         for intermediary, urls in telegram_urls.items():
-            intermediary_urls.setdefault(intermediary, []).extend(urls)
+            if intermediary != "udemy":
+                intermediary_urls.setdefault(intermediary, []).extend(urls)
+
+        udemy_urls: list[str] = [url for url in reddit_urls.get("udemy", [])]
 
         for intermediary, urls in intermediary_urls.items():
             self.cache.write_json(data=urls, filename=f"{intermediary}.json")
 
-        udemy_urls: list[str] = []
         spiders: dict[str, Any] = self.initialize_spiders(intermediary_urls)
         if len(spiders) == 0:
             self.logger.warning("No intermediary links to scrape. Exiting...")
+            if udemy_urls:
+                self.cache.write_json(data=udemy_urls, filename="udemy.json")
+                return udemy_urls
             return []
+
         with ThreadPoolExecutor(max_workers=min(8, len(spiders))) as executor:
             futures = {
                 executor.submit(spider.run): intermediary
