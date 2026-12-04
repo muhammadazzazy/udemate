@@ -349,6 +349,8 @@ Command-line arguments are optional and they override the environment variables 
 - [x] Collect [Deelcart](https://deelcart.com) links from the Telegram channel [@udemylive](https://t.me/udemylive)
 - [x] Fix `TimeoutException` when converting Deelcart links to Udemy links by selecting the `/redirect/` using the `href` attribute
 - [x] Collect [InventHigh](https://inventhigh.net) links from the Telegram channel [@udemyoffer](https://t.me/udemyoffer)
+- [x] Handle Udemy links collected from Reddit separately from intermediary links to avoid premature writes to `udemy.json`
+- [x] Split scraping and enrollment logs in dedicated files
 
 Historically, Reddit contained [Freewebcart](https://freewebcart.com) links, now branded as [Deelcart](https://deelcart.com), and [InventHigh](https://inventhigh.net) links. [Deelcart](https://deelcart.com) links are currently available through its Telegram channel [@udemylive](https://t.me/udemylive), while [InventHigh](https://inventhigh.net) links are available through its Telegram channel [@udemyoffer](https://t.me/udemyoffer). [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net) links are no longer available on Reddit. The Reddit client currently returns intermediary links from [IDownloadCoupon](https://idownloadcoupon.com) and [Real Discount](https://www.real.discount/).
 
