@@ -26,11 +26,26 @@ BOT_DEFAULTS: Final[dict[str, dict[str, int]]] = {
 FORMATTED_DATE: Final[str] = datetime.now().strftime("%Y%m%d")
 
 
-class HeadlessSettings(BaseSettings):
+class SharedSettings(BaseSettings):
+    """Encapsulate and validate shared configuration attributes loaded from .env file."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env.shared", env_file_encoding="utf-8", case_sensitive=False
+    )
+
+    data_dir: Path = Field(description="Directory for cached data")
+    logs_dir: Path = Field(description="Directory for application logs")
+
+    user_data_dir: str = Field(description="Path to Chrome browser user data directory")
+
+
+class HeadlessSettings(SharedSettings):
     """Encapsulate and validate headless configuration attributes loaded from .env file."""
 
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8", case_sensitive=False
+        env_file=(".env.shared", ".env.headless"),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
     )
     reddit_client_id: str | None = Field(
         default=None, description="Reddit script client ID"
@@ -69,8 +84,6 @@ class HeadlessSettings(BaseSettings):
         ge=MIN_SUBREDDIT_LIMIT,
         description="Maximum number of posts parsed from r/udemyfreecourses subreddit",
     )
-
-    user_data_dir: str = Field(description="Path to Chrome browser user data directory")
 
     easy_learning_retries: int = Field(
         description="Maximum number of retries for Easy Learning requests",
@@ -150,22 +163,27 @@ class HeadlessSettings(BaseSettings):
         default=BOT_DEFAULTS["webhelperapp"]["timeout"],
     )
 
-    data_dir: Path = Field(description="Directory for cached data")
-    logs_dir: Path = Field(description="Directory for application logs")
-
     telegram_session_name: str = Field(
         description="Session name for Telegram client", default="udemate"
     )
     telegram_api_id: int | None = Field(
         description="Telegram API ID for Telegram client",
+        default=None,
     )
     telegram_api_hash: str | None = Field(
         description="Telegram API hash for Telegram client",
+        default=None,
     )
 
 
-class Settings(HeadlessSettings):
-    """Encapsulate headless and GUI configuration attributes loaded from .env file."""
+class GUISettings(SharedSettings):
+    """Encapsulate GUI configuration attributes loaded from .env file."""
+
+    model_config = SettingsConfigDict(
+        env_file=(".env.shared", ".env.gui"),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+    )
 
     udemy_email: str = Field(
         description="Email address for Udemy account",
@@ -183,4 +201,14 @@ class Settings(HeadlessSettings):
     udemy_timeout: int = Field(
         description="Timeout (in seconds) for web actions such as enrollments",
         default=BOT_DEFAULTS["udemy"]["timeout"],
+    )
+
+
+class Settings(HeadlessSettings, GUISettings):
+    """Encapsulate hybrid configuration attributes loaded from .env file."""
+
+    model_config = SettingsConfigDict(
+        env_file=(".env.shared", ".env.headless", ".env.gui"),
+        env_file_encoding="utf-8",
+        case_sensitive=False,
     )

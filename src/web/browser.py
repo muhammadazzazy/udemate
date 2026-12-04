@@ -30,7 +30,7 @@ class Browser(ABC):
     def setup(self, headless: bool) -> uc.Chrome:
         """
         Return Undetected Chromedriver for a Chromium browser either in headless mode for scraping
-        or in non-headless mode for automating course enrollment.
+        or in GUI mode for automating course enrollment.
         """
         options = uc.ChromeOptions()
         browser_executable: str = self.get_executable_path()

@@ -23,7 +23,7 @@ from client.reddit import RedditClient
 from client.telegram import TelegramBot
 from config.bot import BotConfig, SpiderConfig
 from config.reddit import RedditConfig, SubredditConfig, create_subreddit_configs
-from config.settings import FORMATTED_DATE, Settings
+from config.settings import FORMATTED_DATE, GUISettings, HeadlessSettings, Settings
 from utils.cache import Cache
 from utils.logger import log_to_file
 from web.brave import Brave
@@ -33,7 +33,9 @@ from web.google_chrome import GoogleChrome
 class Udemate:
     """Control the flow of Udemate."""
 
-    def __init__(self, *, settings: Settings, logger: Logger) -> None:
+    def __init__(
+        self, *, settings: GUISettings | HeadlessSettings | Settings, logger: Logger
+    ) -> None:
         self.cache = Cache(data_dir=settings.data_dir, logger=logger)
         self.config = settings
         self.logger = logger

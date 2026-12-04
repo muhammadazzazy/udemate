@@ -171,7 +171,7 @@ Then, to generate the client secret JSON file required for automated login, foll
    ```sh
    cd udemate
    ```
-3. Create a `.env` file
+3. Create a `.env.headless` file
 
    ```env
    # Reddit config
@@ -189,11 +189,6 @@ Then, to generate the client secret JSON file required for automated login, foll
    UDEMY_FREEBIES_LIMIT=500
    UDEMY_FREEEBIES_LIMIT=500
    UDEMY_FREE_COURSES_LIMIT=500
-
-   # Browser config
-   # Uncomment one of the following and set your username associated with the path of the Brave or Chrome user data directory
-   # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Udemate"
-   # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\Google\\Chrome\\User Data\\Udemate"
 
    # Deelcart config
    DEELCART_RETRIES=3
@@ -225,20 +220,6 @@ Then, to generate the client secret JSON file required for automated login, foll
    WEBHELPERAPP_THREADS=2
    WEBHELPERAPP_TIMEOUT=30
 
-   # Udemy bot enrollment config
-   UDEMY_EMAIL=""
-   UDEMY_RETRIES=3
-   UDEMY_TIMEOUT=10
-
-   # Path to Gmail client secret JSON file for reading 2FA codes
-   GMAIL_CLIENT_SECRET=""
-
-   # Path to logs directory
-   LOGS_DIR=""
-
-   # Path to data directory containing JSON and JSONL files
-   DATA_DIR=""
-
    # Telegram bot config
    # Local session filename (optional)
    TELEGRAM_SESSION_NAME="udemate"
@@ -248,7 +229,27 @@ Then, to generate the client secret JSON file required for automated login, foll
    TELEGRAM_API_HASH=""
    ```
 
-4. Create a virtual environment
+4. Create a `.env.gui` file
+
+   ```.env
+   UDEMY_EMAIL=""
+   UDEMY_RETRIES=3
+   UDEMY_TIMEOUT=10
+
+   GMAIL_CLIENT_SECRET=""
+   ```
+
+5. Create a `.env.shared` file
+
+   ```.env
+   DATA_DIR="./data"
+
+   LOGS_DIR="./logs"
+
+   USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Udemate"
+   ```
+
+6. Create a virtual environment
 
    ```sh
    # Windows
@@ -258,7 +259,7 @@ Then, to generate the client secret JSON file required for automated login, foll
    python3 -m venv .venv
    ```
 
-5. Activate the virtual environment
+7. Activate the virtual environment
 
    ```sh
    # Windows
@@ -268,13 +269,13 @@ Then, to generate the client secret JSON file required for automated login, foll
    source .venv/bin/activate
    ```
 
-6. Install dependencies
+8. Install dependencies
 
    ```sh
    pip install -r requirements.txt
    ```
 
-7. Run the automation tool in headless mode to scrape intermediary links
+9. Run the automation tool in headless mode to scrape intermediary links
 
    ```sh
    # Windows
@@ -284,24 +285,22 @@ Then, to generate the client secret JSON file required for automated login, foll
    python3 src/main.py --mode headless
    ```
 
-8. Run the tool in GUI mode to automate course enrollment
+10. Run the tool in GUI mode to automate course enrollment
 
-   ```sh
-   # Windows
-   python .\src\main.py --mode gui
+    ```sh
+    # Windows
+    python .\src\main.py --mode gui
 
-   # Linux
-   python3 src/main.py --mode gui
-   ```
-
-Command-line arguments are optional and they override the environment variables (higher precedence). Also, the default mode for running Udemate is hybrid mode.
+    # Linux
+    python3 src/main.py --mode gui
+    ```
 
 ## Roadmap
 
 - [x] Implement environment variable parsing
 - [x] Add `requirements.txt`
-- [x] Implement refresh token authentication
-- [x] Add functionality to generate JSON files containing intermediary links grouped by hostname
+- [x] Implement refresh token authentication for the Reddit client
+- [x] Add functionality to generate JSON files containing intermediary links grouped by hostname of intermediary website
 - [x] Scrape intermediary links from the following websites:
   - [x] [Easy Learning](https://easylearn.ing)
   - [x] [Deelcart](https://deelcart.com) (formerly [Freewebcart](https://freewebcart.com))
@@ -311,9 +310,9 @@ Command-line arguments are optional and they override the environment variables 
   - [x] [WebHelperApp](https://webhelperapp.com)
 
 - [x] Automate enrollment into Udemy courses
-- [x] Implement caching mechanism for intermediary and Udemy links
+- [x] Implement caching mechanism for processed Udemy links
 - [x] Transform codebase from standalone functions to class-based structure
-- [x] Split driver into headless (for scraping) and non-headless (for enrollment)
+- [x] Split driver into headless mode (for scraping) and GUI mode (for enrollment)
 - [x] Add logging across modules
 - [x] Support Reddit accounts without 2FA enabled
 - [x] Add argument parsing for different modes (`headless`, `gui`, `hybrid`)
@@ -325,7 +324,7 @@ Command-line arguments are optional and they override the environment variables 
 - [x] Fix issue where the enrollment bot failed to detect the first button by considering both values of `data-purpose`: 'buy-this-course-button' and 'buy-now-button'
 - [x] Support Google Chrome for converting intermediary links to Udemy links and automating course enrollment
 - [x] Clean LinkSynergy links generated by IDownloadCoupon spider
-- [x] Delete the user data directory before the non-headless browser starts
+- [x] Delete the user data directory before the GUI browser starts
 - [x] Add threads to improve performance for the following intermediary spiders:
   - [x] Easy Learning
   - [x] IDownloadCoupon

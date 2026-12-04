@@ -129,6 +129,9 @@ celerybeat.pid
 
 # Environments
 .env
+.env.headless
+.env.gui
+.env.shared
 .venv
 env/
 venv/
