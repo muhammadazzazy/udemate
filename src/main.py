@@ -39,7 +39,7 @@ def main() -> None:
     try:
         args: Namespace = parse_arguments()
         base_settings: BaseSettings = override_env_vars(args)
-        logger: Logger = setup_logging(base_settings.logs_dir)
+        logger: Logger = setup_logging()
         udemate: Udemate = Udemate(settings=base_settings, logger=logger)
         udemate.run(args.mode)
     except KeyboardInterrupt:

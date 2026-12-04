@@ -1,29 +1,35 @@
 """Setup Udemate logger to display stdout and write messages to log files."""
 
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from logging import FileHandler, Formatter, Logger, StreamHandler
 from pathlib import Path
 
-from config.settings import FORMATTED_DATE
+LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 
 
-def setup_logging(logs_dir: Path) -> logging.Logger:
-    """Configure and return logger for Udemate."""
+def setup_logging() -> logging.Logger:
+    """Configure and return the console logger for Udemate."""
     logger: Logger = logging.getLogger("udemate")
-    logs_dir = logs_dir / FORMATTED_DATE
-    logs_dir.mkdir(parents=True, exist_ok=True)
-    if not logger.hasHandlers():
-        file_handler: FileHandler = logging.FileHandler(
-            logs_dir / "udemate.log", encoding="utf-8"
-        )
+    logger.setLevel(logging.DEBUG)
+    if not logger.handlers:
         stream_handler: StreamHandler = logging.StreamHandler()
-        logger.setLevel(logging.DEBUG)
-        file_handler.setLevel(logging.DEBUG)
-        formatter: Formatter = logging.Formatter(
-            "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
-        )
-        file_handler.setFormatter(formatter)
-        stream_handler.setFormatter(formatter)
-        logger.addHandler(file_handler)
+        stream_handler.setLevel(logging.DEBUG)
+        stream_handler.setFormatter(Formatter(LOG_FORMAT))
         logger.addHandler(stream_handler)
     return logger
+
+
+@contextmanager
+def log_to_file(logger: Logger, log_path: Path) -> Iterator[None]:
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    handler: FileHandler = FileHandler(log_path, encoding="utf-8")
+    handler.setLevel(logging.DEBUG)
+    handler.setFormatter(Formatter(LOG_FORMAT))
+    logger.addHandler(handler)
+    try:
+        yield
+    finally:
+        logger.removeHandler(handler)
+        handler.close()

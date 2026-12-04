@@ -6,6 +6,7 @@ and automate course enrollment.
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from logging import Logger
+from pathlib import Path
 from typing import Any
 
 import undetected_chromedriver as uc
@@ -22,8 +23,9 @@ from client.reddit import RedditClient
 from client.telegram import TelegramBot
 from config.bot import BotConfig, SpiderConfig
 from config.reddit import RedditConfig, SubredditConfig, create_subreddit_configs
-from config.settings import Settings
+from config.settings import FORMATTED_DATE, Settings
 from utils.cache import Cache
+from utils.logger import log_to_file
 from web.brave import Brave
 from web.google_chrome import GoogleChrome
 
@@ -246,9 +248,11 @@ class Udemate:
 
     def run(self, mode: str) -> None:
         """Run Udemate based on command-line arguments passed."""
-        self.logger.info("Starting Udemate in %s mode...", mode)
         udemy_urls: list[str] = []
+        logs_dir: Path = self.config.logs_dir / FORMATTED_DATE
         if mode in ("headless", "hybrid"):
-            udemy_urls: list[str] = self.scrape()
+            with log_to_file(self.logger, logs_dir / "headless.log"):
+                udemy_urls = self.scrape()
         if mode in ("hybrid", "gui"):
-            self.autoenroll(udemy_urls)
+            with log_to_file(self.logger, logs_dir / "gui.log"):
+                self.autoenroll(udemy_urls)
