@@ -8,6 +8,7 @@ from selenium.common.exceptions import WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
+from urllib3.exceptions import ProtocolError, ReadTimeoutError
 
 from bot.spider import Spider
 from config.bot import SpiderConfig
@@ -44,3 +45,28 @@ class RealDiscount(Spider):
                 )
                 continue
         return None
+
+    def run(self) -> list[str]:
+        """Return list of Udemy links extracted from Real Discount."""
+        self.logger.info("Processing %d links from Real Discount...", len(self.urls))
+        udemy_urls: list[str] = []
+        for url in self.urls:
+            try:
+                udemy_url: str = self.transform(url)
+                if udemy_url:
+                    self.logger.info("%s ==> %s", url, udemy_url)
+                    udemy_urls.append(udemy_url)
+            except WebDriverException as e:
+                self.logger.error("Webdriver error for %s: %r", url, e)
+                continue
+            except ProtocolError as e:
+                self.logger.error("Protocol error for %s: %r", url, e)
+                continue
+            except ReadTimeoutError as e:
+                self.logger.error("Read timeout error for %s: %r", url, e)
+                continue
+        self.logger.info(
+            "Real Discount spider scraped %d Udemy links.", len(udemy_urls)
+        )
+        self.driver.quit()
+        return sorted(set(udemy_urls))
