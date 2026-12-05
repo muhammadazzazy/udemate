@@ -194,7 +194,7 @@ class Udemate:
         intermediary_urls: dict[str, list[str]] = {
             intermediary: urls.copy()
             for intermediary, urls in reddit_urls.items()
-            if intermediary != "udemy"
+            if intermediary not in {"udemy", "reddit"}
         }
 
         for intermediary, urls in telegram_urls.items():
