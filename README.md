@@ -74,7 +74,7 @@
 
 An automation tool that reads Reddit posts from various relevant subreddits ([r/udemyfreebies](https://www.reddit.com/r/udemyfreebies/), [r/udemyfreeebies](https://www.reddit.com/r/udemyfreeebies/), and [r/udemyfreecourses](https://www.reddit.com/r/udemyfreecourses/)), sifts through messages in a couple of Telegram channels ([@udemylive](https://t.me/udemylive) and [@udemyoffer](https://t.me/udemyoffer)), extracts intermediary links from Reddit posts and Telegram messages, converts them into Udemy links with coupons, and automates the enrollment process into free Udemy courses.
 
-![Udemate Demo](./assets/images/udemate-demo.gif)
+![Udemate GUI Demo](./assets/images/udemate-gui-demo.gif)
 
 ### Built With
 
