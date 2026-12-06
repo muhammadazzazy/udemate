@@ -228,49 +228,6 @@ class Udemy:
         )
         return confirm_button
 
-    def is_unavailable(self, wait: WebDriverWait) -> bool:
-        """Return a flag indicating whether the course is not accepting enrollments."""
-        self.logger.info("Checking if course is unavailable...")
-        message_xpath: str = (
-            "//h2[contains(normalize-space(), "
-            "'Sorry, this course is no longer accepting enrollments.')]"
-            " | "
-            "//button["
-            "(@data-purpose='buy-now-button') "
-            "and normalize-space()='Unavailable'"
-            "]"
-        )
-        try:
-            wait.until(EC.visibility_of_element_located((By.XPATH, message_xpath)))
-            return True
-        except WebDriverException:
-            return False
-
-    def is_private(self, wait: WebDriverWait) -> bool:
-        """Return a flag indicating whether the course is private."""
-        self.logger.info("Checking if course is private...")
-        message_xpath: str = (
-            "//h1[contains(normalize-space(), 'This is a private course.')]"
-        )
-        try:
-            wait.until(EC.visibility_of_element_located((By.XPATH, message_xpath)))
-            return True
-        except WebDriverException:
-            return False
-
-    def is_not_found(self, wait: WebDriverWait) -> bool:
-        """Return a flag indicating whether the page is not found (404)."""
-        self.logger.info("Checking if page is not found (404)...")
-        message_xpath: str = (
-            "//h1[contains(normalize-space(), "
-            "'We can\\u2019t find the page you\\u2019re looking for')]"
-        )
-        try:
-            wait.until(EC.visibility_of_element_located((By.XPATH, message_xpath)))
-            return True
-        except WebDriverException:
-            return False
-
     def is_free(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether a course is free."""
         self.logger.info("Checking if course is free...")
@@ -284,8 +241,7 @@ class Udemy:
         except WebDriverException:
             return False
 
-    # This method is made private to avoid exceeding the maximum number of methods in a class in Python, which is 20 based on Pylint.
-    def _get_visible_course_price(self, driver: uc.Chrome) -> str | None:
+    def get_visible_course_price(self, driver: uc.Chrome) -> str | None:
         """Return visible course price text when it has loaded."""
         for element in driver.find_elements(
             By.CSS_SELECTOR, "[data-purpose='course-price-text']"
@@ -300,12 +256,23 @@ class Udemy:
         """Return the paid status, or None if the price does not load."""
         self.logger.info("Checking if course is paid...")
         try:
-            price: str = wait.until(self._get_visible_course_price)
+            price: str = wait.until(self.get_visible_course_price)
         except TimeoutException:
             self.logger.warning("Course price did not load.")
             return None
 
         return "free" not in price.casefold()
+
+    def is_owned(self, wait: WebDriverWait) -> bool:
+        """Return True if the course is already owned, False otherwise."""
+        try:
+            self.logger.info("Checking if course is already owned...")
+            _purple_button: uc.WebElement | None = self.get_purple_button(
+                text="Go to course", wait=wait
+            )
+            return True
+        except WebDriverException:
+            return False
 
     def click_radio_button(self, wait: WebDriverWait) -> None:
         """Click on the radio button for course enrollment."""
@@ -400,7 +367,6 @@ class Udemy:
     def enroll(self, course_name: str, wait: WebDriverWait) -> None:
         """Enroll in a free Udemy course."""
         self.logger.info("Enrolling into %s", course_name)
-
         flag: bool = self.is_free(wait=wait)
         try:
             if not flag:
@@ -426,34 +392,32 @@ class Udemy:
             except WebDriverException:
                 self.logger.error("Failed to visit %s. Skipping...", udemy_url)
                 continue
+
             self.cache.append_jsonl(filename="udemy.jsonl", url=udemy_url)
-            if self.is_not_found(wait=wait):
-                self.logger.info("Course not found (404). Skipping...")
+
+            if (
+                self.driver.title
+                == "Online Courses - Learn Anything, On Your Schedule | Udemy"
+            ):
+                self.logger.info("Course is unavailable. Skipping...")
                 continue
-            if self.is_unavailable(wait=wait):
-                self.logger.info("Course is not accepting enrollments. Skipping...")
+
+            if self.is_owned(wait=wait):
+                self.logger.info("%s is owned. Skipping...", self.driver.title)
                 continue
-            if self.is_private(wait=wait):
-                self.logger.info("Course is private. Skipping...")
-                continue
-            course_name: str = self.driver.title
-            try:
-                _purple_button: uc.WebElement | None = self.get_purple_button(
-                    text="Go to course", wait=wait
-                )
-                self.logger.info("%s is owned. Skipping...", course_name)
-                continue
-            except WebDriverException:
-                self.logger.info("%s is not owned.", course_name)
 
             is_paid: bool | None = self.is_paid(wait=wait)
-            if is_paid:
-                self.logger.info("%s is paid. Skipping...", course_name)
-            elif is_paid is False:
-                self.logger.info("%s is free. Attempting to enroll...", course_name)
-                self.enroll(course_name=course_name, wait=wait)
+            if is_paid is True:
+                self.logger.info("%s is paid. Skipping...", self.driver.title)
+                continue
+
+            if is_paid is False:
+                self.logger.info(
+                    "%s is free. Attempting to enroll...", self.driver.title
+                )
+                self.enroll(course_name=self.driver.title, wait=wait)
             else:
                 self.logger.warning(
                     "Could not determine if %s is paid. Skipping...",
-                    course_name,
+                    self.driver.title,
                 )
