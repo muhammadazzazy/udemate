@@ -74,6 +74,12 @@
 
 An automation tool that reads Reddit posts from various relevant subreddits ([r/udemyfreebies](https://www.reddit.com/r/udemyfreebies/), [r/udemyfreeebies](https://www.reddit.com/r/udemyfreeebies/), and [r/udemyfreecourses](https://www.reddit.com/r/udemyfreecourses/)), sifts through messages in a couple of Telegram channels ([@udemylive](https://t.me/udemylive) and [@udemyoffer](https://t.me/udemyoffer)), extracts intermediary links from Reddit posts and Telegram messages, converts them into Udemy links with coupons, and automates the enrollment process into free Udemy courses.
 
+The headless-mode demo shows Udemate extracting intermediary links from Reddit and Telegram, then converting them into Udemy course links.
+
+![Udemate Headless Demo](./assets/images/udemate-headless-demo.gif)
+
+The GUI-mode demo shows Udemate automatically enrolling in free Udemy courses and skipping paid courses.
+
 ![Udemate GUI Demo](./assets/images/udemate-gui-demo.gif)
 
 ### Built With
@@ -398,7 +404,9 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 
 - [Choose an Open Source License](https://choosealicense.com)
 - [Figma](https://figma.com)
+- [FFmpeg](https://www.ffmpeg.org/)
 - [Img Shields](https://shields.io)
+- [OBS Studio](https://obsproject.com/)
 - [Ruff](https://github.com/astral-sh/ruff)
 
 <!-- MARKDOWN LINKS & IMAGES -->
