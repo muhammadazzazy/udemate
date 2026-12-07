@@ -167,7 +167,6 @@ class Udemy:
             self.click_login_btn(wait=wait)
             self.logger.info("Clicked Log in button successfully.")
             self.enter_email(email=email, wait=wait)
-            self.logger.info("Entered email successfully.")
             self.click_purple_button(text="Continue", wait=wait)
             self.logger.info("Clicked Continue button successfully.")
         except WebDriverException:
@@ -252,15 +251,14 @@ class Udemy:
                     return price
         return None
 
-    def is_paid(self, wait: WebDriverWait) -> bool | None:
-        """Return the paid status, or None if the price does not load."""
+    def is_paid(self, wait: WebDriverWait) -> bool:
+        """Return True if the course is paid, False if free."""
         self.logger.info("Checking if course is paid...")
         try:
             price: str = wait.until(self.get_visible_course_price)
         except TimeoutException:
             self.logger.warning("Course price did not load.")
-            return None
-
+            return False
         return "free" not in price.casefold()
 
     def is_owned(self, wait: WebDriverWait) -> bool:
@@ -406,7 +404,7 @@ class Udemy:
                 self.logger.info("%s is owned. Skipping...", self.driver.title)
                 continue
 
-            is_paid: bool | None = self.is_paid(wait=wait)
+            is_paid: bool = self.is_paid(wait=wait)
             if is_paid is True:
                 self.logger.info("%s is paid. Skipping...", self.driver.title)
                 continue
