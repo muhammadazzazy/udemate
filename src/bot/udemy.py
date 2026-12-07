@@ -380,6 +380,19 @@ class Udemy:
             self.logger.error("Failed to enroll into %s.", course_name)
             return
 
+    def is_not_found(self, wait: WebDriverWait) -> bool:
+        """Return a flag indicating whether the page is not found (404)."""
+        self.logger.info("Checking if page is not found (404)...")
+        message_xpath: str = (
+            "//h1[contains(normalize-space(), "
+            "'We can\\u2019t find the page you\\u2019re looking for')]"
+        )
+        try:
+            wait.until(EC.visibility_of_element_located((By.XPATH, message_xpath)))
+            return True
+        except WebDriverException:
+            return False
+
     def run(self, email: str) -> None:
         """Run the Udemy bot by logging in and enrolling in free courses."""
         wait: WebDriverWait = WebDriverWait(self.driver, timeout=self.config.timeout)
@@ -398,6 +411,10 @@ class Udemy:
                 == "Online Courses - Learn Anything, On Your Schedule | Udemy"
             ):
                 self.logger.info("Course is unavailable. Skipping...")
+                continue
+
+            if self.is_not_found(wait=wait):
+                self.logger.info("Course is not found (404). Skipping...")
                 continue
 
             if self.is_owned(wait=wait):
