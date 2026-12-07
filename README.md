@@ -76,11 +76,11 @@ An automation tool that reads Reddit posts from various relevant subreddits ([r/
 
 The headless-mode demo shows Udemate extracting intermediary links from Reddit and Telegram, then converting them into Udemy course links.
 
-![Udemate Headless Demo](./assets/images/udemate-headless-demo.gif)
+<img src="./assets/images/udemate-headless-demo.gif" width="1280" alt="Udemate Headless Demo">
 
 The GUI-mode demo shows Udemate automatically enrolling in free Udemy courses and skipping paid courses.
 
-![Udemate GUI Demo](./assets/images/udemate-gui-demo.gif)
+<img src="./assets/images/udemate-gui-demo.gif" width="1280" alt="Udemate GUI Demo">
 
 ### Built With
 
