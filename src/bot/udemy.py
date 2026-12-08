@@ -385,7 +385,7 @@ class Udemy:
         self.logger.info("Checking if page is not found (404)...")
         message_xpath: str = (
             "//h1[contains(normalize-space(), "
-            "'We can\\u2019t find the page you\\u2019re looking for')]"
+            "'We can’t find the page you’re looking for')]"
         )
         try:
             wait.until(EC.visibility_of_element_located((By.XPATH, message_xpath)))
