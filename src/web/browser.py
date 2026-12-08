@@ -13,7 +13,10 @@ from utils.logger import Logger
 class Browser(ABC):
     """Manage browser configuration and expose Undetected Chromedriver."""
 
-    def __init__(self, *, user_data_dir: str, logger: Logger) -> None:
+    def __init__(
+        self, *, browser_version_main: int, user_data_dir: str, logger: Logger
+    ) -> None:
+        self.browser_version_main = browser_version_main
         self.user_data_dir = user_data_dir
         self.logger = logger
 
@@ -66,9 +69,11 @@ class Browser(ABC):
                 browser_executable_path=browser_executable,
                 user_data_dir=self.user_data_dir,
                 headless=headless,
+                version_main=self.browser_version_main,
             )
         return uc.Chrome(
             options=options,
             browser_executable_path=browser_executable,
             headless=headless,
+            version_main=self.browser_version_main,
         )

@@ -44,11 +44,17 @@ class Udemate:
     def select_browser(self) -> Brave | GoogleChrome:
         """Return a Google Chrome or Brave browser instance based on the user data directory."""
         if "brave" in self.config.user_data_dir.lower():
-            browser = Brave(user_data_dir=self.config.user_data_dir, logger=self.logger)
+            browser = Brave(
+                browser_version_main=self.config.browser_version_main,
+                user_data_dir=self.config.user_data_dir,
+                logger=self.logger,
+            )
             return browser
         if "chrome" in self.config.user_data_dir.lower():
             browser = GoogleChrome(
-                user_data_dir=self.config.user_data_dir, logger=self.logger
+                browser_version_main=self.config.browser_version_main,
+                user_data_dir=self.config.user_data_dir,
+                logger=self.logger,
             )
             return browser
         self.logger.error("Unsupported browser. Please use Brave or Google Chrome.")
