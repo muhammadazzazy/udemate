@@ -255,8 +255,6 @@ Then, to generate the client secret JSON file required for automated login, foll
    # Uncomment one of the following lines to specify the user data directory for your browser.
    # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Udemate"
    # USER_DATA_DIR="C:\\Users\\username\\AppData\\Local\\\\Google\\Chrome\\User Data\\Udemate"
-
-   BROWSER_VERSION_MAIN=158
    ```
 
 6. Create a virtual environment

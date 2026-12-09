@@ -2,7 +2,9 @@
 
 import os
 import platform
+import re
 import shutil
+import subprocess
 from abc import ABC, abstractmethod
 
 import undetected_chromedriver as uc
@@ -13,10 +15,7 @@ from utils.logger import Logger
 class Browser(ABC):
     """Manage browser configuration and expose Undetected Chromedriver."""
 
-    def __init__(
-        self, *, browser_version_main: int, user_data_dir: str, logger: Logger
-    ) -> None:
-        self.browser_version_main = browser_version_main
+    def __init__(self, *, user_data_dir: str, logger: Logger) -> None:
         self.user_data_dir = user_data_dir
         self.logger = logger
 
@@ -37,7 +36,8 @@ class Browser(ABC):
         """
         options = uc.ChromeOptions()
         browser_executable: str = self.get_executable_path()
-
+        detected_version: int = self.detect_browser_version_main()
+        self.logger.info("Detected browser version: %d", detected_version)
         common_args: list[str] = [
             "--disable-extensions",
             "--disable-component-extensions-with-background-pages",
@@ -69,11 +69,27 @@ class Browser(ABC):
                 browser_executable_path=browser_executable,
                 user_data_dir=self.user_data_dir,
                 headless=headless,
-                version_main=self.browser_version_main,
+                version_main=detected_version,
             )
         return uc.Chrome(
             options=options,
             browser_executable_path=browser_executable,
             headless=headless,
-            version_main=self.browser_version_main,
+            version_main=detected_version,
         )
+
+    def detect_browser_version_main(self) -> int:
+        """Detect and return main version of the Chromium browser."""
+        executable_path: str = self.get_executable_path()
+        result = subprocess.run(
+            [executable_path, "--version"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        match = re.search(r"(?:Chromium|Chrome)\s+(\d+)", result.stdout + result.stderr)
+        if not match:
+            raise ValueError(
+                f"Could not detect Chromium version from {executable_path}"
+            )
+        return int(match.group(1))

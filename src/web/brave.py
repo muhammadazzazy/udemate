@@ -24,3 +24,5 @@ class Brave(Browser):
         message: str = "Brave executable not found"
         self.logger.error(message)
         raise FileNotFoundError(message)
+
+

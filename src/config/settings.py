@@ -37,9 +37,6 @@ class SharedSettings(BaseSettings):
     logs_dir: Path = Field(description="Directory for application logs")
 
     user_data_dir: str = Field(description="Path to Chrome browser user data directory")
-    browser_version_main: int = Field(
-        description="Main version of the Chromium browser executable",
-    )
 
 
 class HeadlessSettings(SharedSettings):

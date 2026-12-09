@@ -45,14 +45,12 @@ class Udemate:
         """Return a Google Chrome or Brave browser instance based on the user data directory."""
         if "brave" in self.config.user_data_dir.lower():
             browser = Brave(
-                browser_version_main=self.config.browser_version_main,
                 user_data_dir=self.config.user_data_dir,
                 logger=self.logger,
             )
             return browser
         if "chrome" in self.config.user_data_dir.lower():
             browser = GoogleChrome(
-                browser_version_main=self.config.browser_version_main,
                 user_data_dir=self.config.user_data_dir,
                 logger=self.logger,
             )
