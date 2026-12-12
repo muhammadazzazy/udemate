@@ -36,7 +36,7 @@ class Browser(ABC):
         """
         options = uc.ChromeOptions()
         browser_executable: str = self.get_executable_path()
-        detected_version: int = self.detect_browser_version_main()
+        detected_version: int = self.detect_browser_version()
         self.logger.info("Detected browser version: %d", detected_version)
         common_args: list[str] = [
             "--disable-extensions",
@@ -78,8 +78,8 @@ class Browser(ABC):
             version_main=detected_version,
         )
 
-    def detect_browser_version_main(self) -> int:
-        """Detect and return main version of the Chromium browser."""
+    def detect_browser_version(self) -> int:
+        """Detect and return version of the Chromium browser."""
         executable_path: str = self.get_executable_path()
         result = subprocess.run(
             [executable_path, "--version"],
