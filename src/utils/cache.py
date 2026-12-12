@@ -51,11 +51,11 @@ class Cache:
                 return [json.loads(line) for line in f]
         return []
 
-    def append_jsonl(self, *, filename: str, url: str) -> None:
-        """Append intermediary or Udemy link to corresponding JSONL file."""
+    def append_jsonl(self, *, filename: str, data: str) -> None:
+        """Append link or course slug to corresponding JSONL file."""
         file_path: Path = self.json_dir / filename
         with file_path.open(mode="a", encoding="utf-8") as f:
-            json.dump(url, f, ensure_ascii=False)
+            json.dump(data, f, ensure_ascii=False)
             f.write("\n")
 
     def filter_urls(self, bot: str) -> list[str]:

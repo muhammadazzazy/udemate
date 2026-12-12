@@ -396,16 +396,20 @@ class Udemy:
     def run(self, email: str) -> None:
         """Run the Udemy bot by logging in and enrolling in free courses."""
         wait: WebDriverWait = WebDriverWait(self.driver, timeout=self.config.timeout)
+        owned_courses: list[str] = self.cache.read_jsonl(filename="owned.jsonl")
         self.login(email=email, wait=wait)
         for udemy_url in self.urls:
+            course_slug: str = udemy_url.split("/")[4].split("?")[0]
+            if course_slug in owned_courses:
+                self.logger.info("%s is already owned. Skipping...", udemy_url)
+                continue
             try:
                 self.visit_course(udemy_url)
             except WebDriverException:
                 self.logger.error("Failed to visit %s. Skipping...", udemy_url)
                 continue
 
-            self.cache.append_jsonl(filename="udemy.jsonl", url=udemy_url)
-
+            self.cache.append_jsonl(filename="udemy.jsonl", data=udemy_url)
             if (
                 self.driver.title
                 == "Online Courses - Learn Anything, On Your Schedule | Udemy"
@@ -418,6 +422,8 @@ class Udemy:
                 continue
 
             if self.is_owned(wait=wait):
+                owned_courses.append(course_slug)
+                self.cache.append_jsonl(filename="owned.jsonl", data=course_slug)
                 self.logger.info("%s is owned. Skipping...", self.driver.title)
                 continue
 
