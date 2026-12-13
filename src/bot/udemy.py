@@ -292,7 +292,7 @@ class Udemy:
                 )
         raise WebDriverException
 
-    def click_enroll_now(self, wait: WebDriverWait) -> None:
+    def click_enroll_now(self, wait: WebDriverWait, pattern: str) -> None:
         """Scan for first 'Enroll now' button and click on it."""
         self.logger.info("Clicking first Enroll now button...")
         for attempt in range(self.config.retries):
@@ -301,6 +301,7 @@ class Udemy:
                     text="Enroll now", wait=wait
                 )
                 enroll_button.click()
+                wait.until(lambda driver: pattern in driver.current_url)
                 self.logger.info(
                     "Clicked Enroll now button successfully (attempt %d/%d).",
                     attempt + 1,
@@ -369,16 +370,15 @@ class Udemy:
         try:
             if not flag:
                 self.click_radio_button(wait=wait)
-            self.click_enroll_now(wait=wait)
-            if flag and "cart/subscribe" in self.driver.current_url:
-                self.logger.info("Successfully enrolled into %s.", course_name)
+            self.click_enroll_now(
+                wait=wait, pattern="cart/subscribe" if flag else "payment/checkout"
+            )
+            if flag:
                 return
-            if not flag and "payment/checkout" in self.driver.current_url:
+            else:
                 self.confirm(wait=wait)
-                self.logger.info("Successfully enrolled into %s.", course_name)
         except WebDriverException:
-            self.logger.error("Failed to enroll into %s.", course_name)
-            return
+            raise WebDriverException
 
     def is_not_found(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether the page is not found (404)."""
@@ -436,7 +436,18 @@ class Udemy:
                 self.logger.info(
                     "%s is free. Attempting to enroll...", self.driver.title
                 )
-                self.enroll(course_name=self.driver.title, wait=wait)
+                try:
+                    self.enroll(course_name=self.driver.title, wait=wait)
+                    self.logger.info(
+                        "Successfully enrolled into %s.", self.driver.title
+                    )
+                    owned_courses.append(course_slug)
+                    self.cache.append_jsonl(filename="owned.jsonl", data=course_slug)
+                except WebDriverException:
+                    self.logger.error(
+                        "Failed to enroll into %s. Skipping...", self.driver.title
+                    )
+                    continue
             else:
                 self.logger.warning(
                     "Could not determine if %s is paid. Skipping...",
