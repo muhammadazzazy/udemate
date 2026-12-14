@@ -399,6 +399,7 @@ class Udemy:
         owned_courses: list[str] = self.cache.read_jsonl(filename="owned.jsonl")
         self.login(email=email, wait=wait)
         for udemy_url in self.urls:
+            self.cache.append_jsonl(filename="udemy.jsonl", data=udemy_url)
             course_slug: str = udemy_url.split("/")[4].split("?")[0]
             if course_slug in owned_courses:
                 self.logger.info("%s is already owned. Skipping...", udemy_url)
@@ -408,8 +409,6 @@ class Udemy:
             except WebDriverException:
                 self.logger.error("Failed to visit %s. Skipping...", udemy_url)
                 continue
-
-            self.cache.append_jsonl(filename="udemy.jsonl", data=udemy_url)
             if (
                 self.driver.title
                 == "Online Courses - Learn Anything, On Your Schedule | Udemy"
