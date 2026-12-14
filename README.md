@@ -318,7 +318,7 @@ Then, to generate the client secret JSON file required for automated login, foll
   - [x] [WebHelperApp](https://webhelperapp.com)
 
 - [x] Automate enrollment into Udemy courses
-- [x] Implement caching mechanism for processed Udemy links
+- [x] Cache processed Udemy links in `udemy.jsonl`
 - [x] Transform codebase from standalone functions to class-based structure
 - [x] Split driver into headless mode (for scraping) and GUI mode (for enrollment)
 - [x] Add logging across modules
@@ -358,6 +358,7 @@ Then, to generate the client secret JSON file required for automated login, foll
 - [x] Collect [InventHigh](https://inventhigh.net) links from the Telegram channel [@udemyoffer](https://t.me/udemyoffer)
 - [x] Handle Udemy links collected from Reddit separately from intermediary links to avoid premature writes to `udemy.json`
 - [x] Split scraping and enrollment logs in dedicated files
+- [x] Cache owned courses in `owned.jsonl` and skip them to accelerate automatic enrollment
 
 Historically, Reddit contained [Freewebcart](https://freewebcart.com) links, now branded as [Deelcart](https://deelcart.com), and [InventHigh](https://inventhigh.net) links. [Deelcart](https://deelcart.com) links are currently available through its Telegram channel [@udemylive](https://t.me/udemylive), while [InventHigh](https://inventhigh.net) links are available through its Telegram channel [@udemyoffer](https://t.me/udemyoffer). [Deelcart](https://deelcart.com) and [InventHigh](https://inventhigh.net) links are no longer available on Reddit. The Reddit client currently returns intermediary links from [IDownloadCoupon](https://idownloadcoupon.com) and [Real Discount](https://www.real.discount/).
 
@@ -410,6 +411,7 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 - [Img Shields](https://shields.io)
 - [OBS Studio](https://obsproject.com/)
 - [Ruff](https://github.com/astral-sh/ruff)
+- [Pylint](https://www.pylint.org/)
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->

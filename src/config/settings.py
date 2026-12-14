@@ -1,4 +1,7 @@
-"""Configure Udemate based on environment variables in .env file."""
+"""
+Configure Udemate based on environment variables in
+.env.headless, .env.gui, and .env.shared files.
+"""
 
 from datetime import datetime
 from pathlib import Path
@@ -27,7 +30,7 @@ FORMATTED_DATE: Final[str] = datetime.now().strftime("%Y%m%d")
 
 
 class SharedSettings(BaseSettings):
-    """Encapsulate and validate shared configuration attributes loaded from .env file."""
+    """Encapsulate and validate shared configuration attributes loaded from .env.shared file."""
 
     model_config = SettingsConfigDict(
         env_file=".env.shared", env_file_encoding="utf-8", case_sensitive=False
@@ -40,7 +43,7 @@ class SharedSettings(BaseSettings):
 
 
 class HeadlessSettings(SharedSettings):
-    """Encapsulate and validate headless configuration attributes loaded from .env file."""
+    """Encapsulate and validate headless configuration attributes loaded from .env.headless file."""
 
     model_config = SettingsConfigDict(
         env_file=(".env.shared", ".env.headless"),
@@ -177,7 +180,7 @@ class HeadlessSettings(SharedSettings):
 
 
 class GUISettings(SharedSettings):
-    """Encapsulate GUI configuration attributes loaded from .env file."""
+    """Encapsulate and validate GUI configuration attributes loaded from .env.gui file."""
 
     model_config = SettingsConfigDict(
         env_file=(".env.shared", ".env.gui"),
@@ -205,7 +208,7 @@ class GUISettings(SharedSettings):
 
 
 class Settings(HeadlessSettings, GUISettings):
-    """Encapsulate hybrid configuration attributes loaded from .env file."""
+    """Encapsulate and validate hybrid configuration attributes loaded from .env file."""
 
     model_config = SettingsConfigDict(
         env_file=(".env.shared", ".env.headless", ".env.gui"),
