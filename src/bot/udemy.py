@@ -169,10 +169,10 @@ class Udemy:
             self.enter_email(email=email, wait=wait)
             self.click_purple_button(text="Continue", wait=wait)
             self.logger.info("Clicked Continue button successfully.")
-        except WebDriverException:
+        except WebDriverException as e:
             self.logger.error("Failed to log in with email: %s", email)
             self.driver.quit()
-            raise SystemExit(1)
+            raise WebDriverException(f"Failed to log in with email: {email}") from e
 
         if self.has_reached_max_resend_attempts(wait=wait):
             self.logger.error("%s has reached max resend attempts.", email)
@@ -195,10 +195,10 @@ class Udemy:
             self.logger.info("Entered verification code successfully.")
             self.click_purple_button(text="Log in", wait=wait)
             self.logger.info("Clicked Log in button successfully.")
-        except WebDriverException:
+        except WebDriverException as e:
             self.logger.error("Failed to complete login process.")
             self.driver.quit()
-            raise SystemExit(1)
+            raise WebDriverException("Failed to complete login process.") from e
 
         if self.has_reached_max_session_count(wait=wait):
             self.logger.error("%s has reached max session count.", email)
@@ -375,10 +375,9 @@ class Udemy:
             )
             if flag:
                 return
-            else:
-                self.confirm(wait=wait)
-        except WebDriverException:
-            raise WebDriverException
+            self.confirm(wait=wait)
+        except WebDriverException as e:
+            raise WebDriverException("Failed to complete enrollment process.") from e
 
     def is_not_found(self, wait: WebDriverWait) -> bool:
         """Return a flag indicating whether the page is not found (404)."""
