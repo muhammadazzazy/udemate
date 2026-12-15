@@ -427,11 +427,9 @@ class Udemy:
                 continue
 
             is_paid: bool = self.is_paid(wait=wait)
-            if is_paid is True:
+            if is_paid:
                 self.logger.info("%s is paid. Skipping...", self.driver.title)
-                continue
-
-            if is_paid is False:
+            else:
                 self.logger.info(
                     "%s is free. Attempting to enroll...", self.driver.title
                 )
@@ -446,9 +444,3 @@ class Udemy:
                     self.logger.error(
                         "Failed to enroll into %s. Skipping...", self.driver.title
                     )
-                    continue
-            else:
-                self.logger.warning(
-                    "Could not determine if %s is paid. Skipping...",
-                    self.driver.title,
-                )
