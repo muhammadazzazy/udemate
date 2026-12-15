@@ -56,10 +56,13 @@ class Udemy:
                     retry + 1,
                     self.config.retries,
                 )
-                continue
-        raise WebDriverException
+        self.logger.error(
+            "Failed to enter email after %d attempts.", self.config.retries
+        )
+        self.driver.quit()
+        raise SystemExit(1)
 
-    def click_login_btn(self, wait: WebDriverWait) -> None:
+    def click_login_button(self, wait: WebDriverWait) -> None:
         """Click on the 'Log in' button on Udemy homepage."""
         self.logger.info("Clicking Log in button...")
         for retry in range(self.config.retries):
@@ -71,6 +74,7 @@ class Udemy:
                 wait.until(
                     lambda driver: "join/passwordless-auth" in driver.current_url
                 )
+                self.logger.info("Clicked Log in button successfully.")
                 return
             except WebDriverException:
                 self.logger.error(
@@ -79,26 +83,38 @@ class Udemy:
                     self.config.retries,
                 )
                 continue
-        raise WebDriverException
+        self.logger.error(
+            "Failed to click login button after %d attempts.", self.config.retries
+        )
+        self.driver.quit()
+        raise SystemExit(1)
 
     def click_purple_button(self, *, text: str, wait: WebDriverWait) -> None:
-        """Click on the 'Continue' button after entering email."""
+        """Click on the purple 'Log in' or 'Continue' button after entering email."""
         for retry in range(self.config.retries):
             try:
-                continue_btn = wait.until(
+                continue_button = wait.until(
                     EC.element_to_be_clickable(
                         (By.XPATH, f"//button[.//span[normalize-space()='{text}']]")
                     )
                 )
-                continue_btn.click()
+                continue_button.click()
+                self.logger.info("Clicked %s button successfully.", text)
                 return
             except WebDriverException:
                 self.logger.error(
-                    f"Error clicking {text} button (attempt %d/%d)",
+                    "Error clicking %s button (attempt %d/%d)",
+                    text,
                     retry + 1,
                     self.config.retries,
                 )
-        raise WebDriverException
+        self.logger.error(
+            "Failed to click %s button after %d attempts.",
+            text,
+            self.config.retries,
+        )
+        self.driver.quit()
+        raise SystemExit(1)
 
     def enter_code(self, *, code: str, wait: WebDriverWait) -> None:
         """Enter verification code into login form."""
@@ -128,7 +144,11 @@ class Udemy:
                     retry + 1,
                     self.config.retries,
                 )
-        raise WebDriverException
+        self.logger.error(
+            "Failed to enter 6-digit code after %d attempts.", self.config.retries
+        )
+        self.driver.quit()
+        raise SystemExit(1)
 
     def has_reached_max_resend_attempts(self, wait: WebDriverWait) -> bool:
         """Return True if email has reached maximum of resend attempts and False otherwise."""
@@ -163,16 +183,9 @@ class Udemy:
         """Log into Udemy account."""
         self.driver.get("https://www.udemy.com/")
 
-        try:
-            self.click_login_btn(wait=wait)
-            self.logger.info("Clicked Log in button successfully.")
-            self.enter_email(email=email, wait=wait)
-            self.click_purple_button(text="Continue", wait=wait)
-            self.logger.info("Clicked Continue button successfully.")
-        except WebDriverException as e:
-            self.logger.error("Failed to log in with email: %s", email)
-            self.driver.quit()
-            raise WebDriverException(f"Failed to log in with email: {email}") from e
+        self.click_login_button(wait=wait)
+        self.enter_email(email=email, wait=wait)
+        self.click_purple_button(text="Continue", wait=wait)
 
         if self.has_reached_max_resend_attempts(wait=wait):
             self.logger.error("%s has reached max resend attempts.", email)
@@ -190,15 +203,9 @@ class Udemy:
             raise SystemExit(1)
         self.logger.info("Retrieved verification code: %s", code)
 
-        try:
-            self.enter_code(code=code, wait=wait)
-            self.logger.info("Entered verification code successfully.")
-            self.click_purple_button(text="Log in", wait=wait)
-            self.logger.info("Clicked Log in button successfully.")
-        except WebDriverException as e:
-            self.logger.error("Failed to complete login process.")
-            self.driver.quit()
-            raise WebDriverException("Failed to complete login process.") from e
+        self.enter_code(code=code, wait=wait)
+
+        self.click_purple_button(text="Log in", wait=wait)
 
         if self.has_reached_max_session_count(wait=wait):
             self.logger.error("%s has reached max session count.", email)
