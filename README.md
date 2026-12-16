@@ -410,8 +410,8 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 - [FFmpeg](https://www.ffmpeg.org/)
 - [Img Shields](https://shields.io)
 - [OBS Studio](https://obsproject.com/)
-- [Ruff](https://github.com/astral-sh/ruff)
 - [Pylint](https://www.pylint.org/)
+- [Ruff](https://github.com/astral-sh/ruff)
 
 <!-- MARKDOWN LINKS & IMAGES -->
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->

@@ -200,3 +200,4 @@ data/
 sso/
 assets/videos/
 *.session
+*.session-journal
