@@ -422,6 +422,8 @@ class Udemy:
                 self.logger.info("Course is unavailable. Skipping...")
                 continue
 
+            course_name: str = self.driver.title
+
             if self.is_not_found(wait=wait):
                 self.logger.info("Course is not found (404). Skipping...")
                 continue
@@ -429,24 +431,20 @@ class Udemy:
             if self.is_owned(wait=wait):
                 owned_courses.append(course_slug)
                 self.cache.append_jsonl(filename="owned.jsonl", data=course_slug)
-                self.logger.info("%s is owned. Skipping...", self.driver.title)
+                self.logger.info("%s is owned. Skipping...", course_name)
                 continue
 
             is_paid: bool = self.is_paid(wait=wait)
             if is_paid:
-                self.logger.info("%s is paid. Skipping...", self.driver.title)
+                self.logger.info("%s is paid. Skipping...", course_name)
             else:
-                self.logger.info(
-                    "%s is free. Attempting to enroll...", self.driver.title
-                )
+                self.logger.info("%s is free. Attempting to enroll...", course_name)
                 try:
-                    self.enroll(course_name=self.driver.title, wait=wait)
-                    self.logger.info(
-                        "Successfully enrolled into %s.", self.driver.title
-                    )
+                    self.enroll(course_name=course_name, wait=wait)
+                    self.logger.info("Successfully enrolled into %s.", course_name)
                     owned_courses.append(course_slug)
                     self.cache.append_jsonl(filename="owned.jsonl", data=course_slug)
                 except WebDriverException:
                     self.logger.error(
-                        "Failed to enroll into %s. Skipping...", self.driver.title
+                        "Failed to enroll into %s. Skipping...", course_name
                     )
