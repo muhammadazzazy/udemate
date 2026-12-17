@@ -11,14 +11,14 @@ from selenium.webdriver.support.ui import WebDriverWait
 from urllib3.exceptions import ProtocolError, ReadTimeoutError
 
 from bot.spider import Spider
-from config.bot import SpiderConfig
+from config.bot import BaseConfig
 
 
 class RealDiscount(Spider):
     """Get Udemy links with coupons from Real Discount."""
 
     def __init__(
-        self, config: SpiderConfig, driver: uc.Chrome, urls: list[str], logger: Logger
+        self, config: BaseConfig, driver: uc.Chrome, urls: list[str], logger: Logger
     ) -> None:
         self.session = requests.Session()
         self.driver = driver

@@ -196,8 +196,14 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
+# Links and course slugs
 data/
+
+# Client secrets and credentials for Gmail API authentication
 sso/
+
 assets/videos/
+
+# Telethon session files
 *.session
 *.session-journal

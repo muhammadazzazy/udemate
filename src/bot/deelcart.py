@@ -11,7 +11,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from urllib3.exceptions import ProtocolError, ReadTimeoutError
 
 from bot.spider import Spider
-from config.bot import SpiderConfig
+from config.bot import BaseConfig
 
 
 class Deelcart(Spider):
@@ -22,7 +22,7 @@ class Deelcart(Spider):
         *,
         driver: uc.Chrome,
         urls: list[str],
-        config: SpiderConfig,
+        config: BaseConfig,
         logger: Logger,
     ) -> None:
         self.driver = driver

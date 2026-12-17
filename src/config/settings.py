@@ -18,10 +18,10 @@ MAX_SUBREDDIT_LIMIT: Final[int] = 1000
 
 BOT_DEFAULTS: Final[dict[str, dict[str, int]]] = {
     "easy_learning": {"retries": 3, "threads": 10, "timeout": 30},
-    "deelcart": {"retries": 3, "threads": 2, "timeout": 30},
+    "deelcart": {"retries": 3, "timeout": 30},
     "idownloadcoupon": {"retries": 3, "threads": 25, "timeout": 30},
     "inventhigh": {"retries": 3, "threads": 2, "timeout": 30},
-    "realdiscount": {"retries": 3, "threads": 2, "timeout": 30},
+    "realdiscount": {"retries": 3, "timeout": 30},
     "webhelperapp": {"retries": 3, "threads": 2, "timeout": 30},
     "udemy": {"retries": 3, "timeout": 10},
 }
@@ -105,10 +105,6 @@ class HeadlessSettings(SharedSettings):
         description="Maximum number of retries for Deelcart requests and actions",
         default=BOT_DEFAULTS["deelcart"]["retries"],
     )
-    deelcart_threads: int = Field(
-        description="Number of threads for Deelcart requests and actions",
-        default=BOT_DEFAULTS["deelcart"]["threads"],
-    )
     deelcart_timeout: int = Field(
         description="Timeout (in seconds) for Deelcart web requests and actions",
         default=BOT_DEFAULTS["deelcart"]["timeout"],
@@ -143,10 +139,6 @@ class HeadlessSettings(SharedSettings):
     real_discount_retries: int = Field(
         description="Maximum number of retries for RealDiscount requests and actions",
         default=BOT_DEFAULTS["realdiscount"]["retries"],
-    )
-    real_discount_threads: int = Field(
-        description="Number of threads for RealDiscount requests and actions",
-        default=BOT_DEFAULTS["realdiscount"]["threads"],
     )
     real_discount_timeout: int = Field(
         description="Timeout (in seconds) for RealDiscount requests and actions",

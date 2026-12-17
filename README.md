@@ -198,7 +198,6 @@ Then, to generate the client secret JSON file required for automated login, foll
 
    # Deelcart config
    DEELCART_RETRIES=3
-   DEELCART_THREADS=2
    DEELCART_TIMEOUT=30
 
    # Easy Learning config
@@ -218,7 +217,6 @@ Then, to generate the client secret JSON file required for automated login, foll
 
    # Real Discount config
    REAL_DISCOUNT_RETRIES=3
-   REAL_DISCOUNT_THREADS=1
    REAL_DISCOUNT_TIMEOUT=30
 
    # WebHelperApp config
@@ -406,8 +404,8 @@ Project Link: [https://github.com/muhammadazzazy/udemate](https://github.com/muh
 ## Acknowledgments
 
 - [Choose an Open Source License](https://choosealicense.com)
-- [Figma](https://figma.com)
 - [FFmpeg](https://www.ffmpeg.org/)
+- [Figma](https://figma.com)
 - [Img Shields](https://shields.io)
 - [OBS Studio](https://obsproject.com/)
 - [Pylint](https://www.pylint.org/)

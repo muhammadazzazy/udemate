@@ -1,4 +1,4 @@
-"""Configuration models for bot and spider settings."""
+"""Encapsulate and validate configuration models for bot and spider settings."""
 
 from pydantic import BaseModel
 

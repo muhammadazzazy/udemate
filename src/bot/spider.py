@@ -5,14 +5,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from logging import Logger
 from urllib.parse import ParseResult, parse_qs, urlencode, urlparse, urlunparse
 
-from config.bot import SpiderConfig
+from config.bot import BaseConfig, SpiderConfig
 
 
 class Spider(ABC):
     """Encapsulates shared attributes and abstract methods for intermediary scrapers."""
 
     def __init__(
-        self, *, config: SpiderConfig, urls: list[str], logger: Logger
+        self, *, config: BaseConfig | SpiderConfig, urls: list[str], logger: Logger
     ) -> None:
         self.config = config
         self.urls = urls

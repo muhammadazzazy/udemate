@@ -21,7 +21,7 @@ from bot.webhelperapp import WebHelperApp
 from client.get_refresh_token import get_refresh_token
 from client.reddit import RedditClient
 from client.telegram import TelegramBot
-from config.bot import BotConfig, SpiderConfig
+from config.bot import BaseConfig, BotConfig, SpiderConfig
 from config.reddit import RedditConfig, SubredditConfig, create_subreddit_configs
 from config.settings import FORMATTED_DATE, GUISettings, HeadlessSettings, Settings
 from utils.cache import Cache
@@ -129,9 +129,8 @@ class Udemate:
                     spiders[intermediary] = Deelcart(
                         driver=headless_driver,
                         urls=urls,
-                        config=SpiderConfig(
+                        config=BaseConfig(
                             retries=self.config.deelcart_retries,
-                            threads=self.config.deelcart_threads,
                             timeout=self.config.deelcart_timeout,
                         ),
                         logger=self.logger,
@@ -171,9 +170,8 @@ class Udemate:
                     spiders[intermediary] = RealDiscount(
                         driver=headless_driver,
                         urls=urls,
-                        config=SpiderConfig(
+                        config=BaseConfig(
                             retries=self.config.real_discount_retries,
-                            threads=self.config.real_discount_threads,
                             timeout=self.config.real_discount_timeout,
                         ),
                         logger=self.logger,
