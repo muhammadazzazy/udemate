@@ -24,13 +24,11 @@ class TelegramBot:
         """Fetch the latest messages from the Telegram channel."""
         deelcart_replies: list = []
         async for message in self.client.iter_messages("udemylive", limit=5):
-            self.logger.info("Processing message: %s", message.id)
             async for reply in self.client.iter_messages(
                 "udemylive",
                 reply_to=message.id,
                 limit=100,
             ):
-                self.logger.info("Processing reply: %s", reply.id)
                 deelcart_replies.append(reply)
         return deelcart_replies
 
@@ -52,7 +50,6 @@ class TelegramBot:
         """Fetch the latest messages from the Telegram channel @udemyoffer."""
         inventhigh_messages: list = []
         async for message in self.client.iter_messages("udemyoffer", limit=10):
-            self.logger.info("Processing message: %s", message.id)
             inventhigh_messages.append(message)
         return inventhigh_messages
 
@@ -72,12 +69,15 @@ class TelegramBot:
 
     def collect_intermediary_links(self) -> dict[str, list[str]]:
         """Return a dictionary containing Deelcart and InventHigh links."""
+        self.logger.info("Starting Telegram client...")
         intermediary_links: dict[str, list[str]] = {}
         with self.client:
+            self.logger.info("Collecting Deelcart links...")
             deelcart_replies: list = self.client.loop.run_until_complete(
                 self.fetch_deelcart_replies()
             )
             deelcart_links: list[str] = self.extract_deelcart_links(deelcart_replies)
+            self.logger.info("Collecting InventHigh links..")
             inventhigh_messages: list = self.client.loop.run_until_complete(
                 self.fetch_inventhigh_messages()
             )
