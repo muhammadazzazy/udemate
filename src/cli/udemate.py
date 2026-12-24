@@ -196,14 +196,14 @@ class Udemate:
         intermediary_urls: dict[str, list[str]] = {
             intermediary: urls.copy()
             for intermediary, urls in reddit_urls.items()
-            if intermediary not in {"udemy", "reddit", "i"}
+            if intermediary != "udemy"
         }
 
         for intermediary, urls in telegram_urls.items():
             if intermediary != "udemy":
                 intermediary_urls.setdefault(intermediary, []).extend(urls)
 
-        udemy_urls: list[str] = [url for url in reddit_urls.get("udemy", [])]
+        udemy_urls: list[str] = list(reddit_urls.get("udemy", []))
 
         for intermediary, urls in intermediary_urls.items():
             self.cache.write_json(data=urls, filename=f"{intermediary}.json")

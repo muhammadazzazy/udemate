@@ -75,6 +75,9 @@ class RedditClient:
             if not flag:
                 continue
             standard_url: str = self.clean(submission.url)
+            if standard_url.startswith(("https://i.redd.it", "https://reddit.com")):
+                continue
+
             hostname: str = standard_url.split("/")[2]
             intermediary: str = hostname.split(".")[0]
             if intermediary not in intermediaries:
